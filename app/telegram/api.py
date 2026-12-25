@@ -288,6 +288,11 @@ class BotAPI:
             is_big=is_big,
         )
 
+    def set_my_commands(self, commands: list[dict]) -> bool:
+        """What the "/" menu offers in private chats."""
+        return self.call("setMyCommands", commands=commands,
+                         scope={"type": "all_private_chats"})
+
     def delete_message(self, chat_id: int | str, message_id: int) -> bool:
         return self.call("deleteMessage", chat_id=chat_id, message_id=message_id)
 

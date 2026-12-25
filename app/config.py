@@ -178,6 +178,14 @@ def check_resources(root: Path | None = None) -> list[tuple[str, bool, str]]:
         f"EMPTY OR MISSING at {knowledge} — the grounding gate would be guarding nothing",
     ))
 
+    studio = root / "data" / "knowledge" / "studio.md"
+    size = studio.stat().st_size if studio.is_file() else 0
+    checks.append((
+        "studio base readable", size > 2000,
+        f"{size} bytes" if size > 2000 else
+        f"EMPTY OR MISSING at {studio} — nothing about the course or the lives could be answered",
+    ))
+
     library = root / "data" / "media_library.yaml"
     assets = 0
     if library.is_file():

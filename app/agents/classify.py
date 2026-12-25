@@ -29,6 +29,10 @@ class Topic(str, Enum):
     OURS = "ours"
     """Our own output, settings, results. Knowledge base or escalate."""
 
+    HELP = "help"
+    """How to do the everyday content job: what to post, editing, finding clients,
+    paying for a tool. Answerable from the studio base with real steps."""
+
     CRAFT = "craft"
     """General technique. Answerable from the craft base."""
 
@@ -54,6 +58,10 @@ MONEY_WORDS = (
 MONEY_RE = re.compile(
     "|".join(r"\b" + re.escape(w) for w in MONEY_WORDS), re.IGNORECASE
 )
+
+#: How to pay for a tool from Uzbekistan. "tolov" is a money word, but the answer
+#: is a how-to and is in the studio base; only an amount is ever off limits.
+PAYING = re.compile(r"\b(uzcard|humo|visa|mastercard|vpn)\b|узкард|хумо", re.IGNORECASE)
 
 #: Asking about US: what we used, how we did it, our settings, our results.
 OURS_PATTERNS = (
@@ -81,6 +89,21 @@ CRAFT_PATTERNS = (
 )
 
 
+#: Someone stuck on their own content work. These used to fall through to OTHER,
+#: whose register is a three-word comment — a brush-off to a person asking for help.
+HELP_PATTERNS = (
+    r"\bnima (haqida |haqda )?(post|video|kontent|reels|stories)", r"\bmavzu\b",
+    r"\bmontaj", r"\bmijoz\w* (top|yoʻq|yo.q|keltir|jalb)", r"\bmijoz topol",
+    r"\bkontent (reja|qil|tayyor|plan)", r"\bqayerdan boshla", r"\bqaerdan boshla",
+    r"\bnimadan boshla", r"\bmuntazam", r"\buyala", r"\bkameraga gap",
+    r"\bvaqt(im|imni)? (yoʻq|yo.q|yetm|koʻp|ko.p)", r"\bnima qilay", r"\bqanday boshla",
+    r"\bbilmayman\b", r"\bbilmayapman\b", r"\bkarta\b", r"\buzcard", r"\bhumo\b",
+    r"\bvisa\b", r"\bvpn\b", r"\bsunʼiy chiq", r"\bsun.iy chiq",
+    r"нима (ҳақида )?(пост|видео|контент)", r"монтаж", r"мижоз\w* топ", r"қаердан бошла",
+    r"нимадан бошла", r"уяла", r"нима қилай", r"билмайман", r"карта", r"узкард",
+)
+
+
 def _hits(text: str, patterns: tuple[str, ...]) -> bool:
     return any(re.search(p, text) for p in patterns)
 
@@ -95,10 +118,14 @@ def topic_of(text: str | None) -> Topic:
     if not low.strip():
         return Topic.OTHER
 
+    if PAYING.search(low) and not re.search(r"narx|qancha|нарх|қанча", low):
+        return Topic.HELP
     if MONEY_RE.search(low):
         return Topic.MONEY
     if _hits(low, OURS_PATTERNS):
         return Topic.OURS
+    if _hits(low, HELP_PATTERNS):
+        return Topic.HELP
     if _hits(low, CRAFT_PATTERNS):
         return Topic.CRAFT
     return Topic.OTHER

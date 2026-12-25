@@ -20,7 +20,7 @@ from typing import Iterator
 
 from app.spine.states import Content, State
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS content (
@@ -35,7 +35,8 @@ CREATE TABLE IF NOT EXISTS content (
     approved_by           INTEGER,
     approved_at           TEXT,
     published_message_id  INTEGER,
-    updated_at            TEXT NOT NULL
+    updated_at            TEXT NOT NULL,
+    publish_at            TEXT
 );
 
 -- The only record of which channel post owns which comment thread. Telegram
@@ -45,7 +46,10 @@ CREATE TABLE IF NOT EXISTS threads (
     group_root_id       INTEGER NOT NULL UNIQUE,
     slot_key            TEXT,
     seeded_message_id   INTEGER,
-    created_at          TEXT NOT NULL
+    created_at          TEXT NOT NULL,
+    -- What the post says. The founders publish by hand too, and without this the
+    -- bot answered comments under those posts without knowing what they were about.
+    post_text           TEXT NOT NULL DEFAULT ''
 );
 
 CREATE TABLE IF NOT EXISTS comments (
@@ -110,6 +114,12 @@ class Store:
         if "seed_comment" not in content_cols:
             self._conn.execute(
                 "ALTER TABLE content ADD COLUMN seed_comment TEXT NOT NULL DEFAULT ''")
+        if "publish_at" not in content_cols:
+            self._conn.execute("ALTER TABLE content ADD COLUMN publish_at TEXT")
+        thread_cols = {r[1] for r in self._conn.execute("PRAGMA table_info(threads)")}
+        if "post_text" not in thread_cols:
+            self._conn.execute(
+                "ALTER TABLE threads ADD COLUMN post_text TEXT NOT NULL DEFAULT ''")
 
     def close(self) -> None:
         self._conn.close()
@@ -137,8 +147,8 @@ class Store:
         self._conn.execute(
             """INSERT INTO content (slot_key, kind, text, seed_comment, state, revision_rounds,
                    media_paths, history, approved_by, approved_at,
-                   published_message_id, updated_at)
-               VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+                   published_message_id, updated_at, publish_at)
+               VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
                ON CONFLICT(slot_key) DO UPDATE SET
                    kind=excluded.kind, text=excluded.text,
                    seed_comment=excluded.seed_comment, state=excluded.state,
@@ -146,7 +156,8 @@ class Store:
                    media_paths=excluded.media_paths, history=excluded.history,
                    approved_by=excluded.approved_by, approved_at=excluded.approved_at,
                    published_message_id=excluded.published_message_id,
-                   updated_at=excluded.updated_at""",
+                   updated_at=excluded.updated_at,
+                   publish_at=excluded.publish_at""",
             (
                 c.slot_key, c.kind, c.text, c.seed_comment, c.state.value, c.revision_rounds,
                 json.dumps(c.media_paths),
@@ -155,6 +166,7 @@ class Store:
                 c.approved_at.isoformat() if c.approved_at else None,
                 c.published_message_id,
                 datetime.now().isoformat(timespec="seconds"),
+                c.publish_at.isoformat() if c.publish_at else None,
             ),
         )
 
@@ -170,6 +182,10 @@ class Store:
         ).fetchall()
         return [self._to_content(r) for r in rows]
 
+    def all_content(self) -> list[Content]:
+        return [self._to_content(r) for r in self._conn.execute(
+            "SELECT * FROM content ORDER BY slot_key")]
+
     @staticmethod
     def _to_content(row: sqlite3.Row) -> Content:
         return Content(
@@ -184,6 +200,7 @@ class Store:
             approved_by=row["approved_by"],
             approved_at=datetime.fromisoformat(row["approved_at"]) if row["approved_at"] else None,
             published_message_id=row["published_message_id"],
+            publish_at=datetime.fromisoformat(row["publish_at"]) if row["publish_at"] else None,
         )
 
     # --- threads ------------------------------------------------------------
@@ -191,6 +208,7 @@ class Store:
     def record_thread(
         self, channel_message_id: int, group_root_id: int,
         *, slot_key: str | None = None, seeded_message_id: int | None = None,
+        post_text: str = "",
     ) -> None:
         """Persist the post-to-thread mapping the moment it is learned.
 
@@ -199,16 +217,25 @@ class Store:
         """
         self._conn.execute(
             """INSERT INTO threads (channel_message_id, group_root_id, slot_key,
-                   seeded_message_id, created_at)
-               VALUES (?,?,?,?,?)
+                   seeded_message_id, created_at, post_text)
+               VALUES (?,?,?,?,?,?)
                ON CONFLICT(channel_message_id) DO UPDATE SET
                    group_root_id=excluded.group_root_id,
                    slot_key=COALESCE(excluded.slot_key, threads.slot_key),
                    seeded_message_id=COALESCE(excluded.seeded_message_id,
-                                              threads.seeded_message_id)""",
+                                              threads.seeded_message_id),
+                   post_text=CASE WHEN excluded.post_text != '' THEN excluded.post_text
+                                  ELSE threads.post_text END""",
             (channel_message_id, group_root_id, slot_key, seeded_message_id,
-             datetime.now().isoformat(timespec="seconds")),
+             datetime.now().isoformat(timespec="seconds"), post_text),
         )
+
+    def post_text(self, group_root_id: int) -> str:
+        """What the channel post above this thread says."""
+        row = self._conn.execute(
+            "SELECT post_text FROM threads WHERE group_root_id=?", (group_root_id,)
+        ).fetchone()
+        return row["post_text"] if row else ""
 
     def known_roots(self) -> set[int]:
         """Every thread root seen. The only valid keys for thread resolution."""
@@ -339,6 +366,12 @@ class Store:
     def get_runtime(self, key: str) -> str | None:
         row = self._conn.execute("SELECT value FROM runtime WHERE key=?", (key,)).fetchone()
         return row["value"] if row else None
+
+    def runtime_items(self, prefix: str) -> list[tuple[str, str]]:
+        """Every non-empty runtime entry under a prefix, as (rest of key, value)."""
+        return [(r["key"][len(prefix):], r["value"]) for r in self._conn.execute(
+            "SELECT key, value FROM runtime WHERE substr(key,1,?)=? AND value != ''",
+            (len(prefix), prefix))]
 
     @property
     def last_seen(self) -> datetime | None:

@@ -21,6 +21,15 @@ def rt(tmp_path):
                    api=FakeAPI(), bot_id=BOT)
 
 
+@pytest.fixture
+def the_day_before(monkeypatch):
+    """The plan is applied to slots still ahead, so August has to be ahead."""
+    now = datetime(2026, 8, 16, 12, 0, tzinfo=TASHKENT)
+    for module in ("app.runtime", "app.desk"):
+        monkeypatch.setattr(f"{module}.now_tashkent", lambda *a: now)
+    return now
+
+
 def write_plan(tmp_path, body: str):
     p = tmp_path / "planned.yaml"
     p.write_text(body, encoding="utf-8")
@@ -74,7 +83,7 @@ def test_the_shipped_plan_is_valid():
 # --- using one --------------------------------------------------------------
 
 
-def test_a_planned_slot_skips_the_writer(rt, monkeypatch):
+def test_a_planned_slot_skips_the_writer(rt, monkeypatch, the_day_before):
     slot = Slot(datetime(2026, 8, 17, 10, 0, tzinfo=TASHKENT))
     monkeypatch.setattr("app.runtime.slots_needing_approval", lambda *a, **k: [slot])
     monkeypatch.setattr("app.runtime.load_planned", lambda: {
@@ -166,7 +175,7 @@ def test_the_seed_survives_a_restart(tmp_path):
         assert s.get_content("2026-08-17_10:00").seed_comment == "saqlangan izoh"
 
 
-def test_a_planned_post_replaces_what_the_writer_already_drafted(rt, monkeypatch):
+def test_a_planned_post_replaces_what_the_writer_already_drafted(rt, monkeypatch, the_day_before):
     """By the time a plan is written the Writer has usually already drafted and
     sent a card. Without this the plan silently never applies."""
     slot = Slot(datetime(2026, 8, 17, 10, 0, tzinfo=TASHKENT))
@@ -309,7 +318,7 @@ def test_a_planned_slot_in_the_past_is_not_resurrected(rt, monkeypatch):
     assert rt.store.get_content(past.key) is None
 
 
-def test_a_seed_only_edit_still_replaces_stored_content(rt, monkeypatch):
+def test_a_seed_only_edit_still_replaces_stored_content(rt, monkeypatch, the_day_before):
     """Editing just the first comment must reach the box.
 
     The override compared text alone, so changing only a seed left the stored

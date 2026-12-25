@@ -16,6 +16,7 @@ from html import escape
 
 from app.spine.scheduler import Slot, approval_deadline
 from app.spine.states import Content, IllegalTransition, State
+from app.text.markup import to_html
 
 APPROVE = "ok"
 REJECT = "no"
@@ -38,17 +39,7 @@ def parse_callback(data: str) -> tuple[str, str]:
     return action, slot_key
 
 
-def keyboard(slot_key: str) -> dict:
-    return {
-        "inline_keyboard": [[
-            {"text": "✅ Tasdiqlash", "callback_data": callback_data(APPROVE, slot_key)},
-            {"text": "✏️ Qayta yozish", "callback_data": callback_data(REVISE, slot_key)},
-            {"text": "🚫 Bekor qilish", "callback_data": callback_data(REJECT, slot_key)},
-        ]]
-    }
-
-
-def card(content: Content, slot: Slot) -> str:
+def card(content: Content, slot: Slot, header: str = "") -> str:
     """The approval card. Shows the post exactly as it will appear, because a
     preview that differs from production is worse than no preview.
 
@@ -57,15 +48,9 @@ def card(content: Content, slot: Slot) -> str:
     whole card with "can't parse entities" — and a card that fails to send is a
     slot the founders never see.
     """
-    deadline = approval_deadline(slot)
-    media = f"\n📎 {len(content.media_paths)} ta media" if content.media_paths else ""
-    return (
-        f"🗓 <b>{slot.at.strftime('%d.%m %H:%M')}</b> · {escape(content.kind)}{media}\n"
-        f"<i>tasdiqlash muddati: {deadline.strftime('%d.%m %H:%M')}</i>\n"
-        f"{'─' * 22}\n"
-        f"{escape(content.text)}\n"
-        f"{'─' * 22}"
-    )
+    header = header or (f"🗓 <b>{slot.at.strftime('%d.%m %H:%M')}</b> · "
+                        f"{escape(content.kind)}")
+    return f"{header}\n{'─' * 22}\n{to_html(content.text)}"
 
 
 def decided_card(content: Content, slot: Slot, verdict: str) -> str:

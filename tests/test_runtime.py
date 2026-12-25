@@ -33,6 +33,7 @@ class FakeAPI:
 
     def __init__(self):
         self.sent, self.reactions, self.answered, self.edits = [], [], [], []
+        self.deleted = []
         self._next_id = 500
 
     def send_message(self, chat_id, text, **kw):
@@ -85,7 +86,18 @@ class FakeAPI:
 
     def edit_message_text(self, chat_id, message_id, text, **kw):
         self.edits.append((chat_id, message_id, text))
+        self.last_edit = {"text": text, **kw}
         return {}
+
+    edit_message_caption = edit_message_text
+
+    def delete_message(self, chat_id, message_id):
+        self.deleted.append((chat_id, message_id))
+        return True
+
+    def set_my_commands(self, commands):
+        self.commands = commands
+        return True
 
     def get_updates(self, **kw):
         return []

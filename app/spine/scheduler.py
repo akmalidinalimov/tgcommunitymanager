@@ -11,7 +11,7 @@ here takes a naive datetime.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -33,10 +33,16 @@ class Slot:
     """One publishing opportunity, identified by its local date and time."""
 
     at: datetime
+    id: str = field(default="", compare=False)
+    """The content row this slot publishes, when that differs from its time.
+
+    A post is keyed by the slot it was written for. Moving it to another hour
+    changes when it goes out, not which post it is, so the key must not move
+    with it — the approval card, the plan file and the thread all refer to it."""
 
     @property
     def key(self) -> str:
-        return self.at.strftime("%Y-%m-%d_%H:%M")
+        return self.id or self.at.strftime("%Y-%m-%d_%H:%M")
 
     @property
     def local_date(self) -> date:
@@ -95,19 +101,23 @@ def due_slots(
     *,
     clock: datetime | None = None,
     max_lateness: timedelta = MAX_LATENESS,
+    slots: list[Slot] | None = None,
 ) -> tuple[list[Slot], list[Slot]]:
     """Return ``(publish_now, missed_too_late)`` after downtime.
 
     ``last_seen`` is when the scheduler last ran. On a first-ever start it is
     None and nothing historical is published — booting a new deployment must
     never dump a backlog of yesterday's posts into the channel.
+
+    ``slots`` is the calendar to consider. Without it, the fixed daily grid.
     """
     now = now_tashkent(clock)
     if last_seen is None:
         return [], []
 
     publish, too_late = [], []
-    for slot in slots_between(last_seen, now):
+    calendar = slots_between(last_seen, now) if slots is None else slots
+    for slot in sorted(s for s in calendar if now_tashkent(last_seen) < s.at <= now):
         (publish if now - slot.at <= max_lateness else too_late).append(slot)
     return publish, too_late
 

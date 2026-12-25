@@ -156,4 +156,4 @@ def test_approving_a_media_card_edits_its_caption_not_its_text(rt):
     rt.handle_update(query)
 
     assert edited, "a media card must be edited by caption"
-    assert "Tasdiqlandi" in edited[0]
+    assert "tasdiqlangan" in edited[0]

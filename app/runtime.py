@@ -19,10 +19,14 @@ import json
 import logging
 import time
 from dataclasses import asdict, dataclass, field
-from datetime import datetime
+from datetime import datetime, timedelta
 
-from app.agents.context import Decision, build_context
-from app.agents.research import Finding, is_price_question, lookup_price
+from app.agents.context import Decision, ReplyContext, ThreadMessage, build_context
+from app.agents.guard import check as guard
+from app.agents.guard import is_own_price
+from app.agents.research import (
+    Answer, Finding, is_price_question, look_up, lookup_price, researchable,
+)
 from app.agents.replier import (
     draft_reply,
     to_admin_card,
@@ -30,24 +34,28 @@ from app.agents.replier import (
 )
 from app.agents.writer import POST_KINDS, write_post
 from app.config import Settings
+from app.desk import Desk
 from html import escape
 from app.media import cards
 from app.media.cards import fetch_bytes, fetch_image
 from app.media.library import get as asset_by_id
 from app.media.library import pick as pick_asset
 from app.spine import approval
+from app.spine.planned import campaign
 from app.spine.planned import load as load_planned
 from app.spine.scheduler import (
     Slot, due_slots, next_slot, now_tashkent, slot_from_key,
-    slots_needing_approval,
+    slots_between, slots_needing_approval,
 )
 from app.spine.states import Content, State, publishable
 from app.spine.store import Store
 from app.telegram.api import BotAPI, TelegramError
 from app.telegram.classifier import Kind, classify
 from app.telegram.publisher import find_thread_root
-from app.text.lint import CAPTION_CAP, blockers, lint
+from app.text.lint import CAPTION_CAP, POST_MAX, blockers, lint
+from app.text.markup import from_message, has_block, to_html
 from app.text.orthography import normalize_apostrophes
+from app.text.script import reply_script
 
 log = logging.getLogger("runtime")
 
@@ -132,6 +140,19 @@ def anchor(sent) -> dict:
 #: deploy, and it has to survive a restart.
 PAUSED_KEY = "publishing_paused"
 
+#: Set when a founder presses ▶️ while configuration is forcing the pause.
+RESUMED_KEY = "publishing_resumed"
+
+#: Cards are pushed this far ahead. The rest of the plan is in the menu, where it
+#: can be read at leisure instead of arriving as thirty photographs at once.
+CARD_HORIZON = timedelta(hours=36)
+
+#: An unapproved post is mentioned once more this long before it is due.
+REMIND_BEFORE = timedelta(hours=3)
+
+#: Web lookups are paid for. A busy evening must not turn into a bill.
+MAX_LOOKUPS_PER_DAY = 40
+
 
 def kind_for(slot: Slot) -> str:
     return WEEKLY_PLAN.get((slot.at.weekday(), slot.at.hour), "technique")
@@ -145,6 +166,10 @@ class Runtime:
     bot_id: int
     dry_run: bool = False
     _replied_this_run: dict[int, int] = field(default_factory=dict)
+
+    @property
+    def desk(self) -> Desk:
+        return Desk(self)
 
     # --- listening ----------------------------------------------------------
 
@@ -188,8 +213,11 @@ class Runtime:
         if not message:
             return
 
-        chat_id = (message.get("chat") or {}).get("id")
-        if chat_id == self.settings.admin_chat_id:
+        chat = message.get("chat") or {}
+        chat_id = chat.get("id")
+        if chat.get("type") == "private" and self.desk.handle_private(message):
+            return
+        if chat_id == self.settings.admin_chat_id or chat.get("type") == "private":
             self.handle_admin_command(message)
             return
 
@@ -201,7 +229,9 @@ class Runtime:
         if result.kind is Kind.THREAD_ROOT:
             # The only moment this mapping exists. Persist before anything else.
             if result.origin_message_id:
-                self.store.record_thread(result.origin_message_id, message["message_id"])
+                self.store.record_thread(
+                    result.origin_message_id, message["message_id"],
+                    post_text=message.get("text") or message.get("caption") or "")
                 log.info("thread root %s -> post %s", message["message_id"], result.origin_message_id)
                 self.seed_thread(result.origin_message_id, message["message_id"])
             return
@@ -220,23 +250,25 @@ class Runtime:
         raw = (message.get("text") or "").strip()
         text = raw.lower().split("@")[0]
         user_id = (message.get("from") or {}).get("id")
-        if self.settings.approver_ids and user_id not in self.settings.approver_ids:
+        if self.settings.approver_ids and not self.desk.is_admin(user_id):
             return
+        chat = message["chat"]["id"]
 
         # Replying to a card does something with that card. Checked before the
         # command table so an answer that happens to start with a slash is still
         # an answer.
         replied_to = (message.get("reply_to_message") or {}).get("message_id")
         if replied_to and raw:
-            if self.relay_founder_answer(replied_to, raw):
+            if self.relay_founder_answer(replied_to, raw, chat):
                 return
-            if self.apply_inline_edit(replied_to, raw):
+            if self.apply_inline_edit(
+                    replied_to, from_message(message["text"], message.get("entities")), chat):
                 return
 
         if text == "/pauza":
             self.set_paused(True, by=str(user_id))
             self.api.send_message(
-                self.settings.admin_chat_id,
+                chat,
                 "⏸ <b>Chop etish toʻxtatildi.</b>\n\n"
                 "Kanalga hech narsa chiqmaydi. Izohlarga javob berish va "
                 "tasdiqlash kartalari ishlashda davom etadi.\n\n"
@@ -247,7 +279,7 @@ class Runtime:
         if text == "/davom":
             self.set_paused(False, by=str(user_id))
             self.api.send_message(
-                self.settings.admin_chat_id,
+                chat,
                 "▶️ <b>Chop etish davom etadi.</b>\n\n"
                 "Toʻxtab turgan vaqtdagi slotlar chiqmaydi — faqat keyingilari.",
                 parse_mode="HTML")
@@ -255,17 +287,18 @@ class Runtime:
 
         if text in ("/pending", "/kutilmoqda"):
             log.info("admin asked for the approval queue")
-            self.send_pending_digest()
+            self.send_pending_digest(chat)
         elif text in ("/holat", "/status"):
             waiting = len(self.pending_approvals())
             self._alert(
                 f"🗓 Keyingi slot: <b>{next_slot().key}</b>\n"
                 f"⏳ Tasdiqlashni kutmoqda: <b>{waiting}</b>\n"
                 f"❓ Javobsiz savollar: <b>{self.unanswered_questions()}</b>\n"
-                f"🛟 Zaxira postlar: <b>{self.store.backup_count()}</b>"
+                f"🛟 Zaxira postlar: <b>{self.store.backup_count()}</b>", chat
             )
 
-    def apply_inline_edit(self, card_message_id: int, replacement: str) -> bool:
+    def apply_inline_edit(self, card_message_id: int, replacement: str,
+                          chat: int | None = None) -> bool:
         """Replace a pending post's text with what the approver just typed.
 
         ✏️ Qayta yozish costs an LLM round-trip and returns something Shahlo did
@@ -277,26 +310,30 @@ class Runtime:
         slot_key = self.store.get_runtime(f"card:{card_message_id}")
         if not slot_key:
             return False
+        return self.edit_post(slot_key, replacement, chat)
 
+    def edit_post(self, slot_key: str, replacement: str, chat: int | None = None) -> bool:
         content = self.store.get_content(slot_key)
         if not content or content.state is not State.PENDING_APPROVAL:
             self._alert(f"⚠️ <b>{escape(slot_key)}</b> tahrirlab boʻlmaydi "
-                        f"({content.state.value if content else 'topilmadi'}).")
+                        f"({content.state.value if content else 'topilmadi'}).", chat)
             return True
 
-        text = normalize_apostrophes(replacement)
+        text = normalize_apostrophes(replacement.strip())
         problems = blockers(lint(text))
         if problems:
-            self._alert(f"⚠️ Tahrir qabul qilinmadi:\n\n<code>"
-                        f"{escape('; '.join(str(p) for p in problems))}</code>")
+            why = "\n".join(
+                f"• Matn {len(text)} belgi. {POST_MAX} dan oshmasin, aks holda rasm tagiga sigʻmaydi."
+                if p.fix.startswith("cut to") else f"• «{p.found}» → {p.fix}" for p in problems)
+            self._alert(f"⚠️ <b>Tahrir qabul qilinmadi.</b> Shularni tuzatib, qaytadan "
+                        f"✏️ tugmasini bosing:\n\n{escape(why)}", chat)
             return True
 
         content.set_text(text)
         self.store.save_content(content)
-        slot = slot_from_key(slot_key)
         log.info("%s edited by hand in the admin chat", slot_key)
-        self._alert(f"✏️ <b>{escape(slot_key)}</b> yangilandi. Tasdiqlang:")
-        self._send_for_approval(content, slot)
+        self._alert("✏️ Matn yangilandi. Endi tasdiqlang:", chat)
+        self._send_for_approval(content, self.desk.slot_of(content), chat=chat)
         return True
 
     def seed_thread(self, channel_message_id: int, group_root_id: int) -> bool:
@@ -334,7 +371,8 @@ class Runtime:
         log.info("seeded thread %s for %s", group_root_id, slot_key)
         return True
 
-    def relay_founder_answer(self, card_message_id: int, answer: str) -> bool:
+    def relay_founder_answer(self, card_message_id: int, answer: str,
+                             chat: int | None = None) -> bool:
         """Deliver a founder's typed answer into the member's comment thread.
 
         The escalation used to be one-way: the bot asked, the founders answered
@@ -365,7 +403,7 @@ class Runtime:
             )
         except TelegramError as exc:
             log.warning("could not relay the founder answer: %s", exc)
-            self._alert(f"⚠️ Javobingizni yetkaza olmadim: <code>{escape(str(exc))}</code>")
+            self._alert(f"⚠️ Javobingizni yetkaza olmadim: <code>{escape(str(exc))}</code>", chat)
             return True
 
         self.store.record_comment(
@@ -376,7 +414,7 @@ class Runtime:
         )
         self.store.set_runtime(f"esc:{card_message_id}", "")
         log.info("relayed a founder answer to member message %s", member_message_id)
-        self._alert(f"✅ Javobingiz <b>{escape(link.get('author', '?'))}</b> ga yuborildi.")
+        self._alert(f"✅ Javobingiz <b>{escape(link.get('author', '?'))}</b> ga yuborildi.", chat)
         return True
 
     def handle_comment(self, message: dict, batch: list[dict] | None = None) -> None:
@@ -437,18 +475,7 @@ class Runtime:
             return
 
         prior = self.store.replies_in_thread(thread_id)
-        draft = draft_reply(
-            ctx, api_key=self.settings.anthropic_api_key or "",
-            openai_key=self.settings.openai_api_key or "",
-            model=self.settings.model, previous_drafts=prior,
-        )
-
-        finding = None
-        if not draft.is_reply:
-            # The grounding gate refused. If the missing fact is a price, go and
-            # look it up rather than making the member wait on a founder for
-            # something the vendor publishes openly.
-            draft, finding = self._research_then_redraft(ctx, draft, prior)
+        draft, finding = self.answer(ctx, prior)
 
         if not draft.is_reply:
             self._escalate(ctx, draft, finding)
@@ -458,9 +485,11 @@ class Runtime:
         text = with_disclosure(draft.draft, first_in_thread=not prior)
         sent_id = None
         if not self.dry_run:
+            body, mode = self._formatted(text)
             sent = self.api.send_message(
-                self.settings.discussion_group_id, text,
+                self.settings.discussion_group_id, body,
                 reply_to_message_id=message["message_id"],
+                **({"parse_mode": mode} if mode else {}),
             )
             sent_id = sent["message_id"]
         self.store.record_comment(
@@ -469,6 +498,42 @@ class Runtime:
         )
         self._replied_this_run[thread_id] = self._replied_this_run.get(thread_id, 0) + 1
         log.info("replied to %s in thread %s", message["message_id"], thread_id)
+
+    def answer(self, ctx, prior: list[str] | None = None):
+        """What the bot would say to this message, and what it looked up to say it.
+
+        Knowledge base first, then the open web, then the founders. Everything the
+        model writes passes the guard last, whichever of those it came from.
+        Sends nothing, so the founders can try a question before a member asks it.
+        """
+        prior = prior or []
+        draft = draft_reply(
+            ctx, api_key=self.settings.anthropic_api_key or "",
+            openai_key=self.settings.openai_api_key or "",
+            model=self.settings.model, previous_drafts=prior,
+        )
+        finding = None
+        if not draft.is_reply and not is_own_price(ctx.target.text):
+            # The grounding gate refused. If the missing fact is a price, go and
+            # look it up rather than making the member wait on a founder for
+            # something the vendor publishes openly.
+            draft, finding = self._research_then_redraft(ctx, draft, prior)
+        return guard(ctx, draft, source_url=getattr(finding, "source_url", "")), finding
+
+    def practice_context(self, question: str) -> ReplyContext:
+        """A question typed by a founder, shaped like a member's comment."""
+        text = normalize_apostrophes(question)
+        return ReplyContext(
+            target=ThreadMessage(message_id=0, author="Aʼzo", author_id=None,
+                                 text=text, kind=Kind.HUMAN),
+            thread_root_id=0, post_text="(no post — a founder is testing a question)",
+            script=reply_script(text, []),
+        )
+
+    @staticmethod
+    def _formatted(text: str) -> tuple[str, str | None]:
+        """Plain text as it is; a post or reply with a copyable block as HTML."""
+        return (to_html(text), "HTML") if has_block(text) else (text, None)
 
     def _research_then_redraft(self, ctx, draft, prior: list[str]):
         """Try to answer an escalated price question from the open web.
@@ -481,7 +546,7 @@ class Runtime:
         """
         question = draft.needs_from_founders or ctx.target.text
         if not is_price_question(ctx.target.text):
-            return draft, None
+            return self._look_up_then_redraft(ctx, draft, prior)
 
         cached = self.store.get_runtime(f"price:{_cache_key(question)}")
         if cached:
@@ -506,6 +571,44 @@ class Runtime:
             previous_drafts=prior, extra_facts=[finding.as_fact()],
         )
         log.info("redrafted with researched price -> %s", upgraded.action)
+        return upgraded, finding
+
+    def _look_up_then_redraft(self, ctx, draft, prior: list[str]):
+        """Answer a general AI or content question the knowledge base lacks.
+
+        Only questions the open web can settle. Anything about us, our course or
+        our lives stays with the founders, because no website knows it.
+        """
+        question = ctx.target.text
+        if not researchable(question):
+            return draft, None
+
+        cache = f"fact:{_cache_key(question)}"
+        stored = self.store.get_runtime(cache)
+        if stored:
+            finding = Answer(**json.loads(stored))
+        else:
+            today = f"lookups:{now_tashkent():%Y-%m-%d}"
+            used = int(self.store.get_runtime(today) or 0)
+            if used >= MAX_LOOKUPS_PER_DAY:
+                log.warning("lookup budget for today is spent; leaving it to the founders")
+                return draft, None
+            self.store.set_runtime(today, str(used + 1))
+            finding = look_up(question, model=self.settings.model,
+                              anthropic_key=self.settings.anthropic_api_key or "",
+                              openai_key=self.settings.openai_api_key or "")
+            if finding.searched:
+                self.store.set_runtime(cache, json.dumps(asdict(finding), ensure_ascii=False))
+        if not finding.quotable:
+            return draft, finding
+
+        upgraded = draft_reply(
+            ctx, api_key=self.settings.anthropic_api_key or "",
+            openai_key=self.settings.openai_api_key or "",
+            model=self.settings.model,
+            previous_drafts=prior, extra_facts=[finding.as_fact()],
+        )
+        log.info("redrafted with a looked-up fact -> %s", upgraded.action)
         return upgraded, finding
 
     def _record_only(self, message: dict, thread_id: int, decision: str) -> None:
@@ -546,7 +649,7 @@ class Runtime:
             "from": {"id": 777000, "is_bot": False, "first_name": "Telegram"},
             "is_automatic_forward": True,
             "forward_origin": {"type": "channel", "chat": {"id": self.settings.channel_id}},
-            "text": "",
+            "text": self.store.post_text(thread_id),
         }
         from_batch = [
             m for m in (batch or [])
@@ -585,15 +688,19 @@ class Runtime:
             "member_message_id": ctx.target.message_id,
             "thread_id": getattr(ctx, "thread_root_id", None) or 0,
             "author": ctx.target.author,
-        }))
+            "text": ctx.target.text,
+        }, ensure_ascii=False))
 
     def handle_callback(self, query: dict) -> None:
         action, slot_key = approval.parse_callback(query.get("data", ""))
+        if action in Desk.ACTIONS:
+            self.desk.handle_button(action, slot_key, query)
+            return
         content = self.store.get_content(slot_key)
         outcome = approval.handle_callback(
             action, content,
             user_id=(query.get("from") or {}).get("id", 0),
-            approver_ids=self.settings.approver_ids,
+            approver_ids=self.desk.approvers(),
             at=now_tashkent(),
         )
         self.api.answer_callback_query(query["id"], outcome.toast)
@@ -616,12 +723,14 @@ class Runtime:
                 # A card carrying a visual is a photo with a caption, and
                 # editMessageText refuses one — "there is no text in the message
                 # to edit" — so approving it left the card looking undecided.
-                body = f"{outcome.verdict_line}\n\n{escape(content.text)}"
+                body = approval.card(content, self.desk.slot_of(content),
+                                     self.desk.header(content, self.desk.slot_of(content)))
                 edit = (self.api.edit_message_caption
                         if msg.get("photo") or msg.get("video")
                         else self.api.edit_message_text)
                 try:
-                    edit(msg["chat"]["id"], msg["message_id"], body, parse_mode="HTML")
+                    edit(msg["chat"]["id"], msg["message_id"], body, parse_mode="HTML",
+                         reply_markup=self.desk.buttons(content))
                 except TelegramError as exc:
                     log.warning("card edit failed: %s", exc)
 
@@ -656,32 +765,69 @@ class Runtime:
     @property
     def paused(self) -> bool:
         # Configuration can only force it ON. Removing the variable does not
-        # resume publishing — that takes a deliberate /davom — because a config
+        # resume publishing — that takes a deliberate press — because a config
         # default quietly restarting a channel is exactly the surprise this
         # switch exists to prevent.
-        return self.settings.publishing_paused or bool(self.store.get_runtime(PAUSED_KEY))
+        #
+        # That press does outrank the variable. The founders cannot reach the
+        # server's environment from a phone, and a ▶️ button that says "yoqildi"
+        # while the channel stays silent is worse than no button.
+        if self.store.get_runtime(PAUSED_KEY):
+            return True
+        return self.settings.publishing_paused and not self.store.get_runtime(RESUMED_KEY)
 
     def set_paused(self, paused: bool, *, by: str = "") -> None:
         self.store.set_runtime(PAUSED_KEY, f"{now_tashkent().isoformat()} {by}".strip()
                                if paused else "")
+        self.store.set_runtime(RESUMED_KEY, "" if paused else
+                               f"{now_tashkent().isoformat()} {by}".strip())
+        if not paused:
+            # Whatever fell due during the pause stays unpublished.
+            self.store.last_seen = now_tashkent()
         log.warning("publishing %s%s", "PAUSED" if paused else "RESUMED",
                     f" by {by}" if by else "")
 
+    @staticmethod
+    def in_campaign(at: datetime) -> bool:
+        span = campaign()
+        return bool(span and span[0] <= at.date() <= span[1])
+
+    def calendar(self, start: datetime | None, end: datetime) -> list[Slot]:
+        """Every moment in ``(start, end]`` when something is meant to go out.
+
+        Posts carry their own time, so the lives can be announced at noon and
+        opened at 20:50. The fixed daily grid still applies outside the plan's
+        own dates; inside them, a day without a post is a day off.
+        """
+        if start is None:
+            return []
+        written = {c.slot_key: c for c in self.store.all_content()}
+        slots = {s.key: s for s in slots_between(start, end)
+                 if s.key in written or not self.in_campaign(s.at)}
+        for key, content in written.items():
+            slot = self.desk.slot_of(content)
+            slots.pop(key, None)
+            if start < slot.at <= end and not (
+                    content.is_terminal and self.in_campaign(slot_from_key(key).at)):
+                slots[key] = slot
+        return sorted(slots.values())
+
     def publish_due(self) -> None:
+        last = self.store.last_seen
+        calendar = self.calendar(last, now_tashkent())
         if self.paused:
             # Deliberately advances last_seen anyway. Without that, resuming
             # would find every slot skipped during the pause "due" and dump a
             # backlog into the channel at once — which is exactly the failure
             # the missed-run recovery was built to prevent.
-            due, _ = due_slots(self.store.last_seen)
+            due, _ = due_slots(last, slots=calendar)
             if due:
                 log.warning("publishing is paused; skipping %s",
                             ", ".join(s.key for s in due))
                 self.store.last_seen = now_tashkent()
             return
 
-        last = self.store.last_seen
-        publish, too_late = due_slots(last)
+        publish, too_late = due_slots(last, slots=calendar)
         if publish or too_late:
             log.info("due: last_seen=%s publish=%s too_late=%s",
                      last.isoformat(timespec="seconds") if last else None,
@@ -710,9 +856,23 @@ class Runtime:
         if content and publishable(content):
             text = content.text
         else:
-            if content and not content.is_terminal:
+            pending = bool(content and not content.is_terminal)
+            if pending:
                 content.expire()
                 self.store.save_content(content)
+            if self.in_campaign(slot_from_key(slot.key).at):
+                # A dated post — a live tonight, a course that starts on Monday.
+                # An old evergreen post in its place would confuse more people
+                # than an empty evening does.
+                log.warning("planned slot %s was not approved; nothing published", slot.key)
+                if pending:
+                    self._alert(
+                        f"⌛️ <b>{slot.at:%d.%m, %H:%M} posti chiqmadi</b>, chunki "
+                        f"tasdiqlanmagan edi.\n{escape(content.text.splitlines()[0])}",
+                        reply_markup={"inline_keyboard": [[
+                            {"text": "↩️ Rejaga qaytarish",
+                             "callback_data": approval.callback_data("re", slot.key)}]]})
+                return
             log.warning("slot %s has no approved content (%s); falling back to backup",
                         slot.key, content.state.value if content else "nothing drafted")
             picked = self.store.take_backup()
@@ -751,8 +911,10 @@ class Runtime:
                      asset.id if asset else "no media")
             return
 
+        body, mode = self._formatted(text)
+        styled = {"parse_mode": mode} if mode else {}
         try:
-            posted = anchor(self._deliver(self.settings.channel_id, visual, text))
+            posted = anchor(self._deliver(self.settings.channel_id, visual, body, **styled))
             if visual[0] == "asset":
                 self.store.set_runtime(f"asset_used:{visual[1].id}", visual[1].id)
             elif visual[0] == "album":
@@ -764,7 +926,7 @@ class Runtime:
         except TelegramError as exc:
             # An expired CDN URL must not cost the slot. Fall back to text.
             log.warning("media send failed (%s); publishing text only", exc)
-            posted = self.api.send_message(self.settings.channel_id, text)
+            posted = self.api.send_message(self.settings.channel_id, body, **styled)
         if content and publishable(content):
             content.publish(posted["message_id"])
             self.store.save_content(content)
@@ -774,48 +936,18 @@ class Runtime:
     # --- preparing ----------------------------------------------------------
 
     def prepare_upcoming(self) -> None:
-        """Draft and send for approval anything inside the horizon.
+        """Load the plan, then draft whatever it does not cover.
 
-        Planned slots are included whatever their distance. The 36-hour horizon
-        bounds *drafting* — it stops the Writer burning tokens on a week nobody
-        has reached yet. A planned post is already written, so waiting only
-        delays the card and gives the founders less time to review it.
+        The Writer fills the daily grid only outside the plan's own dates.
         """
-        upcoming = slots_needing_approval()
-        known = {s.key for s in upcoming}
-        now = now_tashkent()
-        ahead = [
-            slot for key in load_planned()
-            if key not in known and (slot := slot_from_key(key)).at > now
-        ]
-        if ahead:
-            log.info("%s planned slot(s) beyond the horizon: %s",
-                     len(ahead), ", ".join(s.key for s in ahead))
-        upcoming = sorted(upcoming + ahead)
-        log.info("preparing: %s slot(s)", len(upcoming))
+        self.apply_plan()
+        self.push_cards()
+        planned = load_planned()
+        upcoming = [s for s in slots_needing_approval()
+                    if s.key not in planned and not self.in_campaign(s.at)]
+        log.debug("preparing: %s slot(s)", len(upcoming))
         for slot in upcoming:
             existing = self.store.get_content(slot.key)
-
-            # A planned post replaces whatever the Writer produced for that slot.
-            # Checked BEFORE the has-content guard: by the time a plan is written
-            # the Writer has usually already drafted and sent a card, and without
-            # this the plan would silently never apply. Approved content is left
-            # alone — what a human said yes to is immutable.
-            plan = load_planned().get(slot.key)
-            # Compares the SEED as well as the text. It used to compare text
-            # alone, so editing only a post's first comment left the stored
-            # copy untouched and the old seed published anyway — the same
-            # "a plan cannot override a draft" bug in a narrower doorway. Found
-            # when a bad edit duplicated a seed and fixing the file changed
-            # nothing on the box.
-            changed = bool(plan and existing and (
-                existing.text != plan.text
-                or existing.seed_comment != plan.seed_comment
-            ))
-            if changed and not existing.frozen:
-                log.info("%s replaced by the planned post", slot.key)
-                self.store.set_runtime(f"card_sent:{slot.key}", "")
-                existing = None
 
             if existing and existing.state not in NEEDS_DRAFTING:
                 log.debug("%s already %s", slot.key, existing.state.value)
@@ -841,24 +973,6 @@ class Runtime:
                          slot.key, existing.state.value, attempts + 1)
 
             kind = kind_for(slot)
-
-            # A post the founders wrote themselves wins over the Writer. It has
-            # already passed lint in planned.load(), so it goes straight to
-            # approval rather than through the critic loop.
-            planned = load_planned().get(slot.key)
-            if planned:
-                log.info("%s uses a planned post (%s)", slot.key, planned.kind)
-                content = Content(slot_key=slot.key, kind=planned.kind,
-                                  text=planned.text, seed_comment=planned.seed_comment)
-                for ref in (planned.assets or (planned.asset or CARD,)):
-                    content.attach_media(ref)
-                content.submit_for_approval()
-                self.store.save_content(content)
-                if self._send_for_approval(content, slot):
-                    log.info("approval card sent for %s (planned)", slot.key)
-                else:
-                    log.warning("planned card for %s did not send; will retry", slot.key)
-                continue
 
             log.info("drafting %s for %s", kind, slot.key)
             post = write_post(
@@ -898,7 +1012,67 @@ class Runtime:
             else:
                 log.warning("card for %s did not send; will retry", slot.key)
 
-    def _send_for_approval(self, content: Content, slot: Slot) -> bool:
+    def apply_plan(self) -> int:
+        """Put every written post into the schedule. Returns how many are new.
+
+        A planned post wins over whatever the Writer drafted for its slot, and is
+        rebuilt only when the FILE changes. It used to be rebuilt whenever the
+        stored text differed from the file, which is exactly what a founder's own
+        correction looks like: the edit was undone within fifteen minutes, and a
+        removed post came back. Approved content is never touched.
+        """
+        now, new = now_tashkent(), 0
+        for key, plan in load_planned().items():
+            existing = self.store.get_content(key)
+            slot = self.desk.slot_of(existing) if existing else slot_from_key(key)
+            if slot.at <= now or (existing and existing.frozen):
+                continue
+            if existing and self.store.get_runtime(f"plan:{key}") == plan.digest:
+                continue
+            content = Content(slot_key=key, kind=plan.kind, text=plan.text,
+                              seed_comment=plan.seed_comment,
+                              publish_at=existing.publish_at if existing else None)
+            for ref in (plan.assets or (plan.asset or CARD,)):
+                content.attach_media(ref)
+            content.submit_for_approval()
+            self.store.save_content(content)
+            self.store.set_runtime(f"plan:{key}", plan.digest)
+            self.store.set_runtime(f"card_sent:{key}", "")
+            log.info("%s loaded from the plan (%s)", key, plan.kind)
+            new += 1
+        if new and not self.dry_run and self.settings.admin_chat_id:
+            try:
+                self.desk.show_menu(
+                    self.settings.admin_chat_id,
+                    f"📅 <b>Rejaga {new} ta yangi post qoʻshildi.</b>\n\n"
+                    "Hammasini pastdagi tugmalar bilan koʻrasiz. Faqat siz tasdiqlagan "
+                    "postlar kanalga chiqadi.")
+                self.desk.show_list(self.settings.admin_chat_id)
+            except TelegramError:
+                log.exception("could not announce the new plan")
+        return new
+
+    def push_cards(self) -> None:
+        """Send the next posts for a decision, and mention them once more if ignored."""
+        now = now_tashkent()
+        for content, slot in self.desk.upcoming(only_waiting=True):
+            if slot.at - now > CARD_HORIZON:
+                break
+            key = content.slot_key
+            if not self.store.get_runtime(f"card_sent:{key}"):
+                self._send_for_approval(content, slot)
+            reminder = f"reminded:{key}:{slot.at:%d%H%M}"
+            if slot.at - now <= REMIND_BEFORE and not self.store.get_runtime(reminder):
+                self.store.set_runtime(reminder, now.isoformat())
+                self._alert(
+                    f"⚠️ <b>{slot.at:%H:%M} posti hali tasdiqlanmagan.</b> Tasdiqlanmasa, "
+                    f"kanalga chiqmaydi.\n{escape(content.text.splitlines()[0])}",
+                    reply_markup={"inline_keyboard": [[
+                        {"text": "👀 Postni ochish",
+                         "callback_data": approval.callback_data("vw", key)}]]})
+
+    def _send_for_approval(self, content: Content, slot: Slot, *,
+                           chat: int | None = None) -> bool:
         """Deliver the card, and record delivery only once it has happened.
 
         The state used to be committed before the send. If the send then failed,
@@ -906,11 +1080,12 @@ class Runtime:
         skips anything not REJECTED, so the card was never retried and the
         founders simply never saw that slot again.
         """
-        if self.dry_run or not self.settings.admin_chat_id:
+        chat = chat or self.settings.admin_chat_id
+        if self.dry_run or not chat:
             log.info("[dry-run] approval card for %s", slot.key)
             return False
-        body = approval.card(content, slot)
-        buttons = approval.keyboard(slot.key)
+        body = approval.card(content, slot, self.desk.header(content, slot))
+        buttons = self.desk.buttons(content)
         visual = self.visual(content, content.kind, content.text)
         try:
             if visual[0] == "album" or (visual[0] and len(body) > CAPTION_CAP):
@@ -918,15 +1093,15 @@ class Runtime:
                 # an album — Telegram refuses an inline keyboard on a media
                 # group, so the buttons must follow as their own message or the
                 # card arrives with nothing to press.
-                self._deliver(self.settings.admin_chat_id, visual, "")
-                sent = self.api.send_message(self.settings.admin_chat_id, body,
+                self._deliver(chat, visual, "")
+                sent = self.api.send_message(chat, body,
                                              parse_mode="HTML", reply_markup=buttons)
                 sent = anchor(sent)
             else:
                 # The card IS the post: the visual with the caption under it,
                 # exactly as the channel will see it. A preview that differs from
                 # production is worse than no preview.
-                sent = self._deliver(self.settings.admin_chat_id, visual, body,
+                sent = self._deliver(chat, visual, body,
                                      parse_mode="HTML", reply_markup=buttons)
         except TelegramError:
             # Left unrecorded on purpose: the next pass retries it.
@@ -1098,11 +1273,11 @@ class Runtime:
 
     def pending_approvals(self) -> list[tuple[Content, Slot]]:
         return [
-            (c, slot_from_key(c.slot_key))
+            (c, self.desk.slot_of(c))
             for c in self.store.content_in_state(State.PENDING_APPROVAL)
         ]
 
-    def send_pending_digest(self) -> int:
+    def send_pending_digest(self, chat: int | None = None) -> int:
         """Re-send every card still awaiting a decision.
 
         Cards arrive as slots cross the drafting horizon, which in Tashkent time
@@ -1111,12 +1286,12 @@ class Runtime:
         """
         waiting = sorted(self.pending_approvals(), key=lambda pair: pair[1].at)
         if not waiting:
-            self._alert("✅ Hammasi koʻrildi — kutayotgan post yoʻq.")
+            self._alert("✅ Hammasi koʻrildi — kutayotgan post yoʻq.", chat)
             return 0
-        self._alert(f"🗂 <b>{len(waiting)} ta post</b> tasdiqlashni kutmoqda:")
+        self._alert(f"🗂 <b>{len(waiting)} ta post</b> tasdiqlashni kutmoqda:", chat)
         for content, slot in waiting:
             self.ensure_media(content, slot)
-            self._send_for_approval(content, slot)
+            self._send_for_approval(content, slot, chat=chat)
         return len(waiting)
 
     def ensure_media(self, content: Content, slot: Slot) -> None:
@@ -1133,7 +1308,7 @@ class Runtime:
         self.store.save_content(content)
         log.info("bound %s to %s on resend", asset.id if asset else "a card", slot.key)
 
-    def _alert(self, html: str) -> None:
+    def _alert(self, html: str, chat: int | None = None, **kw) -> None:
         """Tell the founders something went wrong, and never raise doing it.
 
         A missed slot used to be entirely invisible: the channel simply stayed
@@ -1143,7 +1318,8 @@ class Runtime:
         if self.dry_run or not self.settings.admin_chat_id:
             return
         try:
-            self.api.send_message(self.settings.admin_chat_id, html, parse_mode="HTML")
+            self.api.send_message(chat or self.settings.admin_chat_id, html,
+                                  parse_mode="HTML", **kw)
         except Exception:
             log.exception("could not deliver alert to the admin chat")
 
@@ -1162,9 +1338,24 @@ class Runtime:
         self.drain_updates()   # approvals arriving now must be seen before publishing
         self.publish_due()
 
+    def greet(self) -> None:
+        """Once per start: leave one entry in the "/" menu, and check the answers.
+
+        The typed commands keep working for whoever knows them. Listing them is
+        what made the bot look like something you operate by typing.
+        """
+        try:
+            self.api.set_my_commands([{"command": "start", "description": "Menyuni ochish"}])
+        except TelegramError as exc:
+            log.warning("could not set the command menu: %s", exc)
+        from app.selftest import start as start_selftest
+
+        start_selftest(self)
+
     def run(self, *, prepare_every: int = 900) -> None:
-        last_prepare = 0.0
+        last_prepare = float("-inf")
         self.report_state()
+        self.greet()
         log.info("runtime started; next slot handling on tick")
         while True:
             try:

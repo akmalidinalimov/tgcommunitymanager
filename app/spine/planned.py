@@ -17,8 +17,10 @@ one, and finding that out at 10:00 on the day is finding out too late.
 
 from __future__ import annotations
 
+import hashlib
 import logging
 from dataclasses import dataclass
+from datetime import date
 from pathlib import Path
 
 from app.text.lint import blockers, lint, opening_problems
@@ -50,6 +52,18 @@ class PlannedPost:
     becomes the headline — right for a technique post, wrong for a poll, where
     the question belongs on the card and the preamble does not."""
     note: str = ""
+    admin_note: str = ""
+    """One short line shown above the post when it is approved: what must be true
+    before this may go out. Never published."""
+
+    @property
+    def digest(self) -> str:
+        """Identity of what the file says. A post is rebuilt from the plan only
+        when this changes, so a founder's own edit is not overwritten by the
+        text it replaced."""
+        return hashlib.sha256("\x00".join(
+            (self.kind, self.text, self.seed_comment, self.asset, *self.assets, self.card_text)
+        ).encode()).hexdigest()[:16]
 
     @property
     def problems(self) -> list[str]:
@@ -62,13 +76,46 @@ class PlannedPost:
         return out
 
 
+def _read(source: Path) -> dict:
+    import yaml
+
+    return yaml.safe_load(source.read_text(encoding="utf-8")) or {}
+
+
+#: The shipped plan never changes while the process runs, and it is consulted
+#: several times per slot per pass. Reading it once also keeps the log readable:
+#: the last 300 lines used to be almost entirely "3 planned post(s) loaded".
+_cache: dict[tuple[str, int], tuple[dict[str, PlannedPost], tuple[date, date] | None]] = {}
+
+
+def campaign(path: Path | None = None) -> tuple[date, date] | None:
+    """The dates the plan covers completely, if it declares any.
+
+    Inside them the plan is the whole calendar. A day with no post is a day off,
+    not a gap for the Writer or the backup pool to fill.
+    """
+    source = path or DEFAULT_PATH
+    if not source.is_file():
+        return None
+    load(source)
+    return _cache[(str(source), source.stat().st_mtime_ns)][1]
+
+
 def load(path: Path | None = None) -> dict[str, PlannedPost]:
     source = path or DEFAULT_PATH
     if not source.is_file():
         return {}
-    import yaml
+    key = (str(source), source.stat().st_mtime_ns)
+    if key not in _cache:
+        data = _read(source)
+        span = data.get("campaign") or {}
+        _cache[key] = (_parse(data), (
+            date.fromisoformat(str(span["from"])), date.fromisoformat(str(span["to"]))
+        ) if span else None)
+    return dict(_cache[key][0])
 
-    data = yaml.safe_load(source.read_text(encoding="utf-8")) or {}
+
+def _parse(data: dict) -> dict[str, PlannedPost]:
     planned: dict[str, PlannedPost] = {}
     for slot_key, entry in (data.get("posts") or {}).items():
         post = PlannedPost(
@@ -80,6 +127,7 @@ def load(path: Path | None = None) -> dict[str, PlannedPost]:
             assets=tuple(entry.get("assets") or ()),
             card_text=normalize_apostrophes((entry.get("card_text") or "").strip()),
             note=entry.get("note", ""),
+            admin_note=normalize_apostrophes((entry.get("admin_note") or "").strip()),
         )
         if not post.text:
             log.warning("planned post %s has no text; ignoring", slot_key)

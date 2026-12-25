@@ -15,7 +15,6 @@ from app.spine.approval import (
     card,
     expire_overdue,
     handle_callback,
-    keyboard,
     parse_callback,
 )
 from app.spine.scheduler import Slot
@@ -49,9 +48,6 @@ def test_callback_data_fits_telegrams_64_byte_cap():
     assert parse_callback(data) == (APPROVE, SLOT_KEY)
 
 
-def test_every_button_fits():
-    for button in keyboard(SLOT_KEY)["inline_keyboard"][0]:
-        assert len(button["callback_data"].encode()) <= 64
 
 
 # --- authorisation ----------------------------------------------------------
@@ -149,15 +145,9 @@ def test_content_still_inside_its_window_is_left_alone():
 # --- the card ---------------------------------------------------------------
 
 
-def test_card_shows_the_post_verbatim_and_the_deadline():
+def test_card_shows_the_post_verbatim_and_its_time():
     """A preview that differs from production is worse than no preview."""
     body = "Kecha promptni tashlagandim.\n\nKim sinab koʻrdi? 👀"
     rendered = card(Content(slot_key=SLOT_KEY, kind="technique", text=body), SLOT)
     assert body in rendered
     assert "14.08 10:00" in rendered
-    assert "13.08 22:00" in rendered  # deadline, 12h before
-
-
-def test_card_flags_attached_media():
-    c = Content(slot_key=SLOT_KEY, kind="technique", text="x", media_paths=["a.png", "b.png"])
-    assert "2 ta media" in card(c, SLOT)

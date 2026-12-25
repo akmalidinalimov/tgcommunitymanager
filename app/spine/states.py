@@ -79,6 +79,21 @@ class Content:
     approved_by: int | None = None
     approved_at: datetime | None = None
     published_message_id: int | None = None
+    publish_at: datetime | None = None
+    """When it goes out, if a founder moved it. None means the time in slot_key."""
+
+    def reopened(self) -> "Content":
+        """The same post, waiting for approval again.
+
+        A copy rather than a new transition out of an approved or terminal state:
+        the rule that no path leads back out of those stays absolute, and what
+        publishes later still needs its own yes.
+        """
+        fresh = Content(slot_key=self.slot_key, kind=self.kind, text=self.text,
+                        seed_comment=self.seed_comment, media_paths=list(self.media_paths),
+                        publish_at=self.publish_at)
+        fresh.submit_for_approval()
+        return fresh
 
     @property
     def frozen(self) -> bool:
