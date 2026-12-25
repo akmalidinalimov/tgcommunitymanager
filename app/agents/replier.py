@@ -126,7 +126,7 @@ buys that credibility back."""
 {checked}
 
 You MAY state these and answer from them now: do not escalate to ask for a source
-or a date that is already written above. For a PRICE you must include the source
+or a date that is already written above. For a PRICE you MUST include the source
 and the as-of date — a price without a date is a price that will be wrong later.
 For anything else, name where it comes from in a few words ("rasmiy sahifasida").
 If confidence is not complete, say "hozircha" rather than sounding certain. Cite them in
