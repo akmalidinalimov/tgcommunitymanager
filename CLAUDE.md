@@ -107,7 +107,7 @@ the VPS (the connector is session-bound). The VPS bot only publishes assets alre
 
 | | |
 |---|---|
-| Channel | `AI CREATORS` · `@aicreatorsuz` · `-1002708742288` · 3,326 members |
+| Channel | `AI CREATORS` · `@aicreatorsuz` · `-1002708742288` · 3,326 members (5.8K on 2026-12-26) |
 | Discussion group | `AI CREATORS Chat` · `-1004430366406` · **3 members** · topics off |
 | Bot | `@malikamanager_bot` · `8662504476` · admin in both · privacy mode disabled |
 | Approver | Shahlo — **single approver**, posts written in her first-person voice |
@@ -147,8 +147,38 @@ covers silently, so the failure is invisible.
 **Diagnostics.** `report_state()` dumps `last_seen`, per-slot content states and `backup_pool.times_used`
 at every boot — the last of those is the only thing that distinguishes "fell back to the pool" from
 "never reached `publish_slot`". Container logs do not survive a redeploy, so anything not printed at
-boot is unrecoverable. In the admin chat: **`/pending`** resends every waiting card, **`/holat`** reports
-next slot, queue depth and pool depth.
+boot is unrecoverable. The founders use the button menu below; `/pending`, `/holat`, `/pauza` and
+`/davom` still work for whoever knows them.
+
+## The desk — the bot's button menu (`app/desk.py`, since 2026-12-26)
+
+Private chat with an approver: 📅 Rejadagi postlar · ⏳ Tasdiqlash · ❓ Savollar · 🧪 Javobni sinash ·
+📊 Holat. Every scheduled post can be opened as it will look, approved, edited by typing, moved or
+removed. Anyone else who opens the bot gets a greeting with the channel and the diagnosis link.
+
+- **The content table is the calendar**, not the daily grid. A post keeps its `slot_key` for life;
+  `publish_at` says when it goes out if a founder moved it. `Slot.id` carries the key when the two differ.
+- **`campaign:` in `planned_posts.yaml`** declares dates the plan covers completely. Inside them a day
+  without a post is a day off, the Writer does not run, and an unapproved post publishes NOTHING (the
+  founders are told) instead of a backup. Outside them the old rules stand.
+- **A plan entry is applied when its digest changes**, never because the stored text differs. The old
+  comparison undid a founder's hand edit within fifteen minutes and would have revived a removed post.
+- **Approved is immutable.** "↩️" makes a fresh pending copy (`Content.reopened`), so there is still no
+  transition out of an approved or terminal state.
+- **`PUBLISHING_PAUSED` forces the pause until a founder presses ▶️.** A press outranks the variable,
+  because the founders cannot reach the server's environment.
+- **A second approver joins by a one-time link** from 📊 Holat; the environment allowlist stays the root.
+
+## Answers — knowledge base, then the web, then a founder
+
+`data/knowledge/studio.md` holds the lives, the course, how we work and the everyday content answers.
+`Topic.HELP` is its register: someone stuck on their own content gets steps, not a three-word comment.
+What neither base has goes to `research.look_up` (either vendor's hosted search, cached, 40 a day), and
+only then to the founders. `app/agents/guard.py` checks every draft in code: our own price is always
+@Alikhanova_sotuv2 and never a figure, and no unknown link or @handle leaves the bot.
+`app/selftest.py` asks the deployed model nine questions after each knowledge change and prints the
+answers to the container log. That is the only place to see what the live keys actually say.
+Bot answers there: grep `selftest`.
 
 ## Deployment traps that already bit us
 
@@ -244,7 +274,7 @@ thread resolver · Replier with grounding gate, script mirroring and react-inste
 missed-run recovery · content state machine · SQLite store · day-ahead approval cards · Writer + Voice
 Critic + mechanical lint + claims ledger · media library with 15 tagged assets · runtime loop · deployment.
 
-**472 tests**, no credentials or network needed.
+**600+ tests**, no credentials or network needed.
 
 Visuals: a library asset when one genuinely matches, otherwise a **card rendered on the VPS**
 (`app/media/cards.py`, Pillow). Cards exist because `challenge`, `recognition` and `behind_scenes`

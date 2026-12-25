@@ -489,6 +489,7 @@ def test_a_rejected_draft_does_not_block_its_slot_forever(rt, monkeypatch):
     from app.runtime import MAX_REDRAFTS
     from app.spine.scheduler import slots_needing_approval
 
+    monkeypatch.setattr("app.runtime.campaign", lambda: None)
     monkeypatch.setattr("app.runtime.load_planned", lambda: {})
     slot = slots_needing_approval()[0]
     dead = Content(slot_key=slot.key, kind="technique", text="bad")
@@ -511,6 +512,7 @@ def test_redrafting_is_bounded(rt, monkeypatch):
     from app.runtime import MAX_REDRAFTS
     from app.spine.scheduler import slots_needing_approval
 
+    monkeypatch.setattr("app.runtime.campaign", lambda: None)
     monkeypatch.setattr("app.runtime.load_planned", lambda: {})
     slot = slots_needing_approval()[0]
     dead = Content(slot_key=slot.key, kind="technique", text="bad")

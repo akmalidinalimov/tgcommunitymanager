@@ -182,6 +182,16 @@ models:
     - 12
     - 15
     good_for: one-click product ads, TikTok/Reels-ready commercial output
+  nano_banana_3:
+    name: Nano Banana 3
+    provider: Google
+    type: image
+    source: tested
+    good_for: photorealism, the same characters across many pictures
+    note: 'Added 2026-12-26. Made the surreal pictures of the January channel plan, with two founder-approved
+      characters as references.
+
+      '
   nano_banana_flash:
     name: Nano Banana Flash
     provider: Google

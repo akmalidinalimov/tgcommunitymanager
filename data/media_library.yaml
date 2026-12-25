@@ -968,3 +968,424 @@ assets:
     facial descriptors, and the same wardrobe — and varies only the camera line. Founder''s own assessment:
     about 95% consistent. 9:16. Album position 7. NO FACE, pure detail. A set needs frames like this and
     they cost nothing in consistency because there is no likeness to lose.'
+
+# --- channel plan, 26 December to 1 February -------------------------------
+#
+# Bound by id from planned_posts.yaml. good_for carries a tag no post kind uses, so
+# the automatic picker never spends one of these on an unrelated post.
+- id: kanal-davra
+  url: ''
+  local: data/assets/kanal-davra.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - people around a glowing round table on a lake
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-eshik
+  url: ''
+  local: data/assets/kanal-eshik.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - a woman stepping through a giant phone like a door
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-qaychi
+  url: ''
+  local: data/assets/kanal-qaychi.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - scissors flying out of a window
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-tarozi
+  url: ''
+  local: data/assets/kanal-tarozi.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - a giant scale weighing two tea sets
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-chiroqlar
+  url: ''
+  local: data/assets/kanal-chiroqlar.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - speech-bubble lanterns picked from a tree
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-soat
+  url: ''
+  local: data/assets/kanal-soat.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - a clock made of cake
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-kutubxona
+  url: ''
+  local: data/assets/kanal-kutubxona.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - a wall of drawers, one message glowing
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-qogoz-odam
+  url: ''
+  local: data/assets/kanal-qogoz-odam.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - shaking hands with a man made of paper
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-tolqin
+  url: ''
+  local: data/assets/kanal-tolqin.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - a wave made of film strip
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-pazl
+  url: ''
+  local: data/assets/kanal-pazl.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - a camera built from stone puzzle pieces
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: efir-6-yanvar
+  url: ''
+  local: data/assets/efir-6-yanvar.jpg
+  kind: photo
+  model: ""
+  aspect: '3:4'
+  shows:
+  - live announcement poster, date and topic set in type
+  good_for:
+  - channel_plan
+  refs: 0
+  expires: false
+  provenance: poster set in HTML over a Nano Banana 3 theatre picture, 2026-12-26
+- id: efir-boshlanyapti
+  url: ''
+  local: data/assets/efir-boshlanyapti.jpg
+  kind: photo
+  model: ""
+  aspect: '3:4'
+  shows:
+  - live announcement poster, date and topic set in type
+  good_for:
+  - channel_plan
+  refs: 0
+  expires: false
+  provenance: poster set in HTML over a Nano Banana 3 theatre picture, 2026-12-26
+- id: kanal-shongish
+  url: ''
+  local: data/assets/kanal-shongish.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - a laptop screen filled with water
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-chamadon
+  url: ''
+  local: data/assets/kanal-chamadon.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - a house unfolding from a suitcase
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-olchov
+  url: ''
+  local: data/assets/kanal-olchov.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - measuring a dress for one person
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-samolyot
+  url: ''
+  local: data/assets/kanal-samolyot.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - launching a giant paper plane
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-kozgu
+  url: ''
+  local: data/assets/kanal-kozgu.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - one vase in three mirrors
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-gilam
+  url: ''
+  local: data/assets/kanal-gilam.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - a carpet rolled out through an arcade
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: efir-13-yanvar
+  url: ''
+  local: data/assets/efir-13-yanvar.jpg
+  kind: photo
+  model: ""
+  aspect: '3:4'
+  shows:
+  - live announcement poster, date and topic set in type
+  good_for:
+  - channel_plan
+  refs: 0
+  expires: false
+  provenance: poster set in HTML over a Nano Banana 3 theatre picture, 2026-12-26
+- id: kanal-kitob
+  url: ''
+  local: data/assets/kanal-kitob.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - walking out of a giant blooming book
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-choy
+  url: ''
+  local: data/assets/kanal-choy.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - one teapot filling three cups
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-ramkalar
+  url: ''
+  local: data/assets/kanal-ramkalar.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - framed pictures projected on a wall
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-katta-kursi
+  url: ''
+  local: data/assets/kanal-katta-kursi.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - a chair far too big for a person
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-koprik
+  url: ''
+  local: data/assets/kanal-koprik.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - crossing a stone bridge from storm to sun
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-iplar
+  url: ''
+  local: data/assets/kanal-iplar.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - a room of tangled red threads
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: efir-20-yanvar
+  url: ''
+  local: data/assets/efir-20-yanvar.jpg
+  kind: photo
+  model: ""
+  aspect: '3:4'
+  shows:
+  - live announcement poster, date and topic set in type
+  good_for:
+  - channel_plan
+  refs: 0
+  expires: false
+  provenance: poster set in HTML over a Nano Banana 3 theatre picture, 2026-12-26
+- id: kanal-darvoza
+  url: ''
+  local: data/assets/kanal-darvoza.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - lifting the shutter of a phone-shaped shop
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-sakrash
+  url: ''
+  local: data/assets/kanal-sakrash.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - leaping between floating islands
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-zina
+  url: ''
+  local: data/assets/kanal-zina.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - stairs over water towards a door
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-jonglyor
+  url: ''
+  local: data/assets/kanal-jonglyor.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - juggling dishes and a phone
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-seyf
+  url: ''
+  local: data/assets/kanal-seyf.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - an open vault with a studio inside
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
+- id: kanal-ovoz
+  url: ''
+  local: data/assets/kanal-ovoz.jpg
+  kind: photo
+  model: nano_banana_3
+  aspect: '3:4'
+  shows:
+  - a voice turning into a ribbon of letters
+  good_for:
+  - channel_plan
+  refs: 2
+  expires: false
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot

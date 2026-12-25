@@ -57,7 +57,10 @@ def test_every_model_named_in_the_library_exists_in_the_knowledge_base(assets, k
 #: Still a closed set on purpose. The failure this catches was never "an unusual
 #: ratio", it was a 3:2 asset that had been *mislabelled* 16:9 and would have
 #: published cropped.
-CHANNEL_ASPECTS = {"16:9", "9:16"}
+#:
+#: 3:4 was added on 2026-12-26 for the January plan, whose pictures the founders had
+#: approved in that shape for the diagnosis bot.
+CHANNEL_ASPECTS = {"16:9", "9:16", "3:4"}
 
 
 def test_every_asset_is_one_of_the_channel_aspect_ratios(assets):

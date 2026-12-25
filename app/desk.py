@@ -421,8 +421,17 @@ class Desk:
         if not self.is_admin(uid) or chat is None:
             self.api.answer_callback_query(query["id"], "Sizda ruxsat yoʻq")
             return
-        toast = self._press(action, arg, uid, chat, mid) or None
-        self.api.answer_callback_query(query["id"], toast)
+        toast = "Xatolik chiqdi, yana bir marta bosing"
+        try:
+            toast = self._press(action, arg, uid, chat, mid) or None
+        except TelegramError as exc:
+            if "not modified" in exc.description:
+                toast = None
+            else:
+                log.exception("button %s failed", action)
+        finally:
+            # An unanswered press spins on the founder's phone for a minute.
+            self.api.answer_callback_query(query["id"], toast)
 
     def _press(self, action: str, arg: str, uid: int, chat: int, mid: int) -> str:
         if action == "pl":

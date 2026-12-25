@@ -53,9 +53,9 @@ Texnik sozlama, server va kalitlar haqida gapirmang.
 ## javoblar — diagnostika nimani koʻrsatdi
 
 747 kishi javob bergan (25-dekabr holatiga koʻra).
-- Yarmidan koʻpiga video tayyorlash va montajda yordam kerak.
 - SMM mutaxassislarining 10 tadan 6 tasi uchun eng qiyini yangi mijoz topish.
-- Biznes egalarining koʻpi kontentni yolgʻiz oʻzi tayyorlaydi.
+- Shaxsiy brendlarning 10 tadan 6 tasi uchun eng qiyini video tayyorlash va montaj.
+- Biznes egalarining yarmidan koʻpi uchun eng qiyini sifatli va muntazam post qilish. Koʻpi kontentni yolgʻiz oʻzi tayyorlaydi.
 
 ## vositalar — nimani nima uchun
 
