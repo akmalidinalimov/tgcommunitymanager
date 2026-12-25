@@ -411,7 +411,7 @@ class Desk:
 
     #: Actions this desk owns. Approve and reject stay in spine/approval.py, where
     #: the rules about who may decide and from which state already live.
-    ACTIONS = {"pl", "vw", "ed", "mv", "mt", "re", "pv", "nx", "qa", "qx", "tr",
+    ACTIONS = {"pl", "vw", "nw", "ed", "mv", "mt", "re", "pv", "nx", "qa", "qx", "tr",
                "ps", "rs", "iv", "rm", "xx"}
 
     def handle_button(self, action: str, arg: str, query: dict) -> None:
@@ -501,6 +501,22 @@ class Desk:
             if self.show_post(chat, fresh):
                 self.drop(chat, mid)
             return "Endi oʻzgartirsa boʻladi"
+
+        if action == "nw":
+            plan = load_planned().get(key)
+            if content.state is State.PUBLISHED or self.slot_of(content).at <= now_tashkent():
+                return "Bu post allaqachon chiqqan"
+            if plan is None or self.store.get_runtime(f"plan:{key}") == plan.digest:
+                return "Yangi matn allaqachon olingan"
+            fresh = content.reopened()
+            fresh.set_text(plan.text)
+            fresh.seed_comment = plan.seed_comment
+            self.store.save_content(fresh)
+            self.store.set_runtime(f"plan:{key}", plan.digest)
+            log.info("%s took the newer text, asked by %s", key, uid)
+            if self.show_post(chat, fresh):
+                self.drop(chat, mid)
+            return "Yangi matn. Endi tasdiqlang"
 
         if content.state is not State.PENDING_APPROVAL:
             return f"Avval tasdiqni qaytarib oling ({WORDS[content.state]})"

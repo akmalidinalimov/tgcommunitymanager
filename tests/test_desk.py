@@ -71,6 +71,10 @@ def labels(sent):
     return [b["text"] for row in sent["reply_markup"]["inline_keyboard"] for b in row]
 
 
+def labels_data(sent):
+    return [b["callback_data"] for row in sent["reply_markup"]["inline_keyboard"] for b in row]
+
+
 # --- the plan ---------------------------------------------------------------
 
 
@@ -187,6 +191,23 @@ def test_a_changed_plan_file_still_replaces_an_unapproved_post(rt, plan):
     assert rt.store.get_content(FIRST).text == "Yangi reja matni"
 
 
+def test_an_approved_post_is_offered_its_new_text_and_never_swapped(rt, plan):
+    rt.handle_update(press(f"ok:{FIRST}"))
+    plan[FIRST] = PlannedPost(slot_key=FIRST, kind="technique", text="Jonliroq matn", asset="card")
+    rt.api.sent.clear()
+    rt.prepare_upcoming()
+    rt.prepare_upcoming()
+    offers = [s for s in rt.api.sent if "yangi matni tayyor" in s["text"]]
+    assert len(offers) == 1, "said once, not every pass"
+    kept = rt.store.get_content(FIRST)
+    assert kept.text.startswith("Birinchi post") and kept.state is State.SCHEDULED
+
+    rt.handle_update(press(labels_data(offers[0])[0]))
+    taken = rt.store.get_content(FIRST)
+    assert taken.text == "Jonliroq matn"
+    assert taken.state is State.PENDING_APPROVAL and taken.approved_by is None
+
+
 def test_an_edit_keeps_a_copyable_prompt(rt):
     rt.handle_update(press(f"ed:{FIRST}"))
     text = "Sarlavha 🙂\n\nMen <kafe> ochdim"
@@ -246,7 +267,8 @@ def test_two_posts_cannot_share_a_moment(rt):
 
 
 @pytest.mark.parametrize("data", [f"ok:{FIRST}", f"no:{FIRST}", f"ed:{FIRST}", f"re:{FIRST}",
-                                  f"mt:{FIRST}|12271000", "rs", "ps", "iv", "qx:all", f"vw:{FIRST}"])
+                                  f"mt:{FIRST}|12271000", "rs", "ps", "iv", "qx:all", f"vw:{FIRST}",
+                                  f"nw:{FIRST}"])
 def test_a_stranger_can_press_nothing(rt, data):
     before = rt.store.get_content(FIRST)
     rt.handle_update(press(data, user_id=4242))

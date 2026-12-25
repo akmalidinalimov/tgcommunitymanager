@@ -164,7 +164,8 @@ removed. Anyone else who opens the bot gets a greeting with the channel and the 
 - **A plan entry is applied when its digest changes**, never because the stored text differs. The old
   comparison undid a founder's hand edit within fifteen minutes and would have revived a removed post.
 - **Approved is immutable.** "↩️" makes a fresh pending copy (`Content.reopened`), so there is still no
-  transition out of an approved or terminal state.
+  transition out of an approved or terminal state. A post rewritten in the plan after approval is offered
+  once in the chat ("📝 Yangi matnni olish") and keeps its approved text until someone takes the new one.
 - **`PUBLISHING_PAUSED` forces the pause until a founder presses ▶️.** A press outranks the variable,
   because the founders cannot reach the server's environment.
 - **A second approver joins by a one-time link** from 📊 Holat; the environment allowlist stays the root.

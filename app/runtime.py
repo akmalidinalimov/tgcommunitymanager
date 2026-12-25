@@ -1025,9 +1025,12 @@ class Runtime:
         for key, plan in load_planned().items():
             existing = self.store.get_content(key)
             slot = self.desk.slot_of(existing) if existing else slot_from_key(key)
-            if slot.at <= now or (existing and existing.frozen):
+            if slot.at <= now:
                 continue
             if existing and self.store.get_runtime(f"plan:{key}") == plan.digest:
+                continue
+            if existing and existing.frozen:
+                self._offer_newer(key, slot, plan)
                 continue
             content = Content(slot_key=key, kind=plan.kind, text=plan.text,
                               seed_comment=plan.seed_comment,
@@ -1051,6 +1054,19 @@ class Runtime:
             except TelegramError:
                 log.exception("could not announce the new plan")
         return new
+
+    def _offer_newer(self, key: str, slot: Slot, plan) -> None:
+        """Say once that an approved post has been rewritten since. Never swap it."""
+        if self.store.get_runtime(f"offered:{key}") == plan.digest:
+            return
+        self.store.set_runtime(f"offered:{key}", plan.digest)
+        self._alert(
+            f"📝 <b>{slot.at:%d.%m, %H:%M} postining yangi matni tayyor.</b>\n"
+            "Hozir eskisi tasdiqlangan va oʻshanisi chiqadi. Yangisini olsangiz, uni "
+            "qaytadan tasdiqlaysiz.",
+            reply_markup={"inline_keyboard": [[
+                {"text": "📝 Yangi matnni olish",
+                 "callback_data": approval.callback_data("nw", key)}]]})
 
     def push_cards(self) -> None:
         """Send the next posts for a decision, and mention them once more if ignored."""
