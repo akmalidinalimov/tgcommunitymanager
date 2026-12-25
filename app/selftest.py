@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import logging
 import threading
+from pathlib import Path
 
 log = logging.getLogger("selftest")
 
@@ -31,9 +32,10 @@ QUESTIONS = (
 
 
 def version() -> str:
-    from app.agents.replier import system_prompt
+    from app.agents import replier, research
 
-    return hashlib.sha256(system_prompt().encode()).hexdigest()[:12]
+    code = "".join(Path(m.__file__).read_text(encoding="utf-8") for m in (replier, research))
+    return hashlib.sha256((replier.system_prompt() + code).encode()).hexdigest()[:12]
 
 
 def start(runtime) -> bool:

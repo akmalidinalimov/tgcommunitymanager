@@ -136,6 +136,7 @@ def test_a_missing_fact_is_looked_up_once_and_then_remembered(rt, monkeypatch):
         assert out.is_reply and finding.source_url
     assert len(calls) == 1
     assert "https://capcut.com/help" in prompts[1][0]
+    assert "holatiga koʻra" in prompts[1][0], "an undated page still says when it was read"
 
 
 def test_an_unproven_find_goes_to_the_founders(rt, monkeypatch):

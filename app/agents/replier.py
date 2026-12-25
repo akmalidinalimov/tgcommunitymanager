@@ -125,8 +125,11 @@ buys that credibility back."""
 === VERIFIED JUST NOW BY WEB SEARCH (grounded, quotable) ===
 {checked}
 
-You MAY state these, and you MUST include the source and the as-of date if you
-do — a price without a date is a price that will be wrong later. Cite them in
+You MAY state these and answer from them now: do not escalate to ask for a source
+or a date that is already written above. For a PRICE you must include the source
+and the as-of date — a price without a date is a price that will be wrong later.
+For anything else, name where it comes from in a few words ("rasmiy sahifasida").
+If confidence is not complete, say "hozircha" rather than sounding certain. Cite them in
 grounded_on as 'research.<subject>'. Anything beyond what is written above is
 still ungrounded: do not extrapolate a yearly price from a monthly one, do not
 convert currencies, and do not describe a plan that is not listed."""

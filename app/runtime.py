@@ -1108,6 +1108,7 @@ class Runtime:
             log.exception("approval card for %s did not send; will retry", slot.key)
             return False
         self.store.set_runtime(f"card_sent:{slot.key}", now_tashkent().isoformat())
+        log.info("post %s (%s) shown in chat %s", slot.key, content.state.value, chat)
         if isinstance(sent, dict) and sent.get("message_id"):
             self.store.set_runtime(f"card:{sent['message_id']}", slot.key)
         return True

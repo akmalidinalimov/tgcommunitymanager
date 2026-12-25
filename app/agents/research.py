@@ -28,6 +28,7 @@ import json
 import logging
 import re
 from dataclasses import asdict, dataclass, field
+from datetime import date
 from typing import Any
 
 from app.net import http_client
@@ -300,6 +301,7 @@ class Answer:
     as_of: str = ""
     confidence: str = "low"
     summary_for_founders: str = ""
+    checked_on: str = field(default_factory=lambda: date.today().isoformat())
     searched: bool = False
     blockers: list[str] = field(default_factory=list)
 
@@ -308,8 +310,10 @@ class Answer:
         return self.searched and not self.blockers
 
     def as_fact(self) -> str:
-        dated = f" ({self.as_of} holatiga koʻra)" if self.as_of else ""
-        return f"{self.subject}: {self.answer}{dated} Manba: {self.source_url}"
+        # A help page rarely carries a date. The day it was read is a date too, and
+        # without one the Replier went back to the founders holding the answer.
+        dated = self.as_of or self.checked_on
+        return f"{self.subject}: {self.answer} ({dated} holatiga koʻra) Manba: {self.source_url}"
 
 
 ANSWER_TOOL: dict[str, Any] = {
@@ -424,8 +428,8 @@ def look_up(question: str, *, model: str, anthropic_key: str = "",
                 (answer.source_url not in said, "havola qidiruvda uchramagan"),
                 (answer.confidence == "low", "ishonchli emas"),
             ) if bad]
-            log.info("lookup %r -> found=%s conf=%s via=%s blockers=%s", question[:60],
-                     answer.found, answer.confidence, name, answer.blockers)
+            log.info("lookup %r -> found=%s conf=%s via=%s blockers=%s | %s", question[:60],
+                     answer.found, answer.confidence, name, answer.blockers, answer.answer)
             return answer
         except Exception:
             log.exception("lookup via %s failed", name)
