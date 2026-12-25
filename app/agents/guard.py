@@ -56,6 +56,11 @@ URL = re.compile(r"(?:https?://|www\.)\S+|\bt\.me/\S+", re.I)
 HANDLE = re.compile(r"(?<![\w.])@([A-Za-z][\w.]{3,})")
 INTERNAL = re.compile(r"\b(?:ESCALATE|SKIP|studio\.\w+|models\.\w+|craft\.\w+|member_message)\b")
 
+#: A knowledge key the model wrote into the sentence instead of into grounded_on.
+#: The answer around it is fine, so the label is removed rather than the answer.
+KEY = re.compile(r"\s*[(\[]?\s*\b(?:studio|models|craft|our_posts|research)\.[\w.-]*\w"
+                 r"(?:\s*,\s*(?:studio|models|craft|our_posts|research)\.[\w.-]*\w)*\s*[)\]]?")
+
 ASK_SALES = {
     Script.LATIN: f"Narxi va toʻlov shartlarini jamoamiz aytadi: {SALES}",
     Script.CYRILLIC: f"Нархи ва тўлов шартларини жамоамиз айтади: {SALES}",
@@ -106,6 +111,8 @@ def problems(text: str, *, source_url: str = "") -> list[str]:
 
 def check(ctx, draft: Draft, *, source_url: str = "") -> Draft:
     """The draft, or what must be said or asked instead of it."""
+    if draft.is_reply and KEY.search(draft.draft):
+        draft = replace(draft, draft=KEY.sub("", draft.draft).strip())
     if is_own_price(ctx.target.text):
         ok = (draft.is_reply and SALES.lower() in draft.draft.lower()
               and not AMOUNT.search(draft.draft) and not problems(draft.draft))

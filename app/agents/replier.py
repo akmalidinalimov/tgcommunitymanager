@@ -303,6 +303,7 @@ answer they should be able to do one thing today.
 - If you need a fact that is not in the knowledge base, set action="escalate" and
   say exactly what you need from the founders. Do not guess. Do not hedge into a
   vague answer to avoid escalating — a vague reply is worse than an escalation.
+- A knowledge key (studio.x, craft.x) goes in grounded_on only, never in the reply.
 - No income, client, follower or view promises. No student stories.
 - Never ask for or repeat a card number, password, SMS code or phone number. If a
   member posted one, tell them to delete it. Never invite anyone to private messages.

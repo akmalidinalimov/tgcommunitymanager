@@ -80,7 +80,7 @@ def test_the_price_question_never_pays_for_a_search(rt, monkeypatch):
 
 @pytest.mark.parametrize("text", [
     "Yozing: @tezkor_kurs", "Mana: https://arzon-gpt.uz/obuna", "t.me/aicreatorsuz_kurs ga kiring",
-    "https://claude.ai.login-uz.com", "www.fake.example", "ESCALATE: sales", "Manba: studio.efir",
+    "https://claude.ai.login-uz.com", "www.fake.example", "ESCALATE: sales",
 ])
 def test_unknown_links_handles_and_internal_words_are_stopped(rt, text):
     assert problems(text)
@@ -95,6 +95,16 @@ def test_unknown_links_handles_and_internal_words_are_stopped(rt, text):
 ])
 def test_ours_and_the_vendors_own_pages_pass(text):
     assert problems(text) == []
+
+
+@pytest.mark.parametrize("written,sent", [
+    ("Visa kerak (studio.tolov).", "Visa kerak."),
+    ("Chorshanba 21:00 da [studio.efir, studio.kurs]", "Chorshanba 21:00 da"),
+    ("Bitta kadr, 30 soniya studio.prompt-video", "Bitta kadr, 30 soniya"),
+])
+def test_a_label_in_the_text_costs_the_label_and_not_the_answer(rt, written, sent):
+    out = check(rt.practice_context("Uzcard bilan toʻlasa boʻladimi?"), reply(written))
+    assert out.is_reply and out.draft == sent
 
 
 def test_the_page_an_answer_came_from_may_be_linked():
