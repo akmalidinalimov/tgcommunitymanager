@@ -185,9 +185,22 @@ def test_a_price_still_wins_over_help():
     assert topic_of("Uzcard bilan ChatGPT narxi qancha") is Topic.MONEY
 
 
+def test_the_live_dates_are_not_given_away_before_they_are_announced():
+    """Founder decision, 2026-12-26. Restore the dates in studio.md once announced."""
+    import re
+
+    from app.agents.replier import STUDIO_PATH
+    from app.spine.planned import load
+
+    section = STUDIO_PATH.read_text(encoding="utf-8").split("## efir")[1].split("## ")[0]
+    for text in (section, load()["2026-12-26_21:00"].text, load()["2026-12-27_21:00"].text):
+        assert "efir" in text
+        assert not re.search(r"\d+-yanvar|chorshanba|\d\d:\d\d", text, re.I)
+
+
 def test_the_model_is_given_the_studio_base():
     prompt = system_prompt()
-    assert "1-fevral" in prompt and SALES in prompt and "6-yanvar" in prompt
+    assert "1-fevral" in prompt and SALES in prompt and "jonli efir" in prompt
 
 
 # --- copyable blocks --------------------------------------------------------

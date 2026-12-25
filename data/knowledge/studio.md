@@ -12,11 +12,9 @@ Checked on 2026-12-26. Tool prices and plans change monthly: re-check `studio.to
 
 ## efir — jonli efir
 
-- Har chorshanba, soat 21:00, Toshkent vaqti bilan, shu kanalda.
-- 6-yanvar 2027: bitta videoni gʻoyadan tayyor holatgacha, uzoq montajsiz.
-- 13-yanvar: bir haftalik kontentni bir oʻtirishda tayyorlash.
-- 20-yanvar: namuna post va mijozga birinchi xabar.
-- Efirda ekranda koʻrsatamiz va savollarga javob beramiz.
+- Tez orada shu kanalda jonli efirlarni boshlaymiz.
+- Kuni va soati hali eʼlon qilinmagan. Soʻrashsa: "Tez orada, kunini shu kanalda aytamiz". Hech qanday sana, hafta kuni yoki soat aytmang, taxmin ham qilmang.
+- Efirda ekranda koʻrsatamiz va savollarga javob beramiz: mijoz topish, video va montaj, muntazam post qilish.
 - Efir yozuvi qancha turishi haqida vaʼda bermang.
 
 ## diagnostika — bepul diagnostika
