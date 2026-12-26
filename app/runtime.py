@@ -1021,8 +1021,17 @@ class Runtime:
         correction looks like: the edit was undone within fifteen minutes, and a
         removed post came back. Approved content is never touched.
         """
-        now, new = now_tashkent(), 0
-        for key, plan in load_planned().items():
+        now, new, planned = now_tashkent(), 0, load_planned()
+        # A post taken out of the file goes out of the schedule too, unless someone
+        # already approved it.
+        for content, _ in self.desk.upcoming(only_waiting=True):
+            key = content.slot_key
+            if key not in planned and self.store.get_runtime(f"plan:{key}"):
+                content.reject()
+                self.store.save_content(content)
+                self.store.set_runtime(f"plan:{key}", "")
+                log.info("%s withdrawn: no longer in the plan", key)
+        for key, plan in planned.items():
             existing = self.store.get_content(key)
             slot = self.desk.slot_of(existing) if existing else slot_from_key(key)
             if slot.at <= now:

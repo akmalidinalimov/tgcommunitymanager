@@ -191,6 +191,19 @@ def test_a_changed_plan_file_still_replaces_an_unapproved_post(rt, plan):
     assert rt.store.get_content(FIRST).text == "Yangi reja matni"
 
 
+def test_a_post_taken_out_of_the_plan_leaves_the_schedule_unless_approved(rt, plan):
+    keys = sorted(plan)
+    rt.handle_update(press(f"ok:{keys[1]}"))
+    gone = {k: plan.pop(k) for k in keys[1:3]}
+    rt.prepare_upcoming()
+    ahead = [c.slot_key for c, _ in rt.desk.upcoming()]
+    assert keys[0] in ahead and keys[1] in ahead and keys[2] not in ahead
+
+    plan.update(gone)
+    rt.prepare_upcoming()
+    assert rt.store.get_content(keys[2]).state is State.PENDING_APPROVAL, "and it can come back"
+
+
 def test_an_approved_post_is_offered_its_new_text_and_never_swapped(rt, plan):
     rt.handle_update(press(f"ok:{FIRST}"))
     plan[FIRST] = PlannedPost(slot_key=FIRST, kind="technique", text="Jonliroq matn", asset="card")

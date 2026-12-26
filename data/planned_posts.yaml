@@ -21,7 +21,7 @@ campaign:
 posts:
   # --- campaign: 26 December to 1 February -----------------------------
   #
-  # One post an evening, plus a noon and a 20:50 post on the three live days.
+  # One post an evening. The lives are announced without dates until the founders set them.
   # Figures come from the diagnosis answers as of 25 December: 747 people; the
   # main problem is clients for 60% of SMM specialists, video for 60% of brands,
   # quality and regularity for 56% of businesses.
@@ -31,99 +31,109 @@ posts:
     kind: why_content
     asset: kanal-davra
     text: |
-      Tez orada shu kanalda jonli efir boshlaymiz 🔴
+      SIZLAR BILAN BITTA REJAMIZ BOR 🔴
 
-      Lekin avval nima haqida gaplashishimizni hal qilib olaylik. 747 kishidan “Kontentda sizni nima qiynaydi?” deb soʻradik, javoblar esa uch xil chiqdi.
+      Tez orada shu kanalda jonli efirlarni boshlaymiz!
 
-      SMM qiladiganlar koʻproq yangi mijoz topolmay qiynalarkan. Shaxsiy brend yuritadiganlar video va montajda toʻxtab qolarkan. Biznes egalariga esa sifatli va muntazam post qilish qiyin ekan.
+      Toʻgʻrisi, “nima haqida gapirsak ekan” deb rosa oʻyladik. Keyin taxmin qilib oʻtirmay, odamlarning oʻzidan soʻrab qoʻya qoldik. 747 kishi javob berdi.
 
-      Shuning uchun efirda maʼruza oʻqib oʻtirmaymiz. Ekranimizni ochamiz va shu ishlarni AI bilan qanday qilishimizni koʻrsatamiz. Siz savol berasiz, keyin birga yechamiz.
+      SMM qiladiganlar koʻproq mijoz topishda qiynalarkan. Blog yuritadiganlar video bilan montajda toʻxtab qolarkan. Biznes egalariga esa sifatli postni muntazam qilib turish qiyin ekan.
 
-      Kunini ham shu yerda aytamiz.
+      Shuning uchun efirda dars oʻqib oʻtirmaymiz. Ekranimizni ochamiz-u, shu ishlarni AI bilan qanday qilayotganimizni koʻrsatamiz. Savol berasiz, birga yechamiz.
 
-      Xoʻsh, birinchi efirni nimadan boshlaylik: mijozmi, videomi yoki muntazamlikmi? Izohga bitta soʻz yozing 👇
+      Kunini shu yerda aytamiz, uzoqlashib ketmang 😊
+
+      Birinchi efirda nimani koʻraylik: mijozmi, videomi yoki muntazamlikmi? 👇
 
   "2026-12-27_21:00":
     kind: behind_scenes
     asset: kanal-eshik
     text: |
-      Kanalga yangi qoʻshildingizmi? Unda keling, tanishib olaylik 👋
+      Oxirgi postingiz qachon chiqqan? Faqat rostini ayting 👀
 
-      Biz Shahlo va Akmalidin. Shvetsiyada yashaymiz, lekin kontentni AI bilan qanday tayyorlashimizni shu yerda, oʻzbekcha koʻrsatamiz.
+      Kecha sizlardan blog yuritasizlarmi deb soʻragandik. Koʻpchilik bitta javobni bosdi: “Ha, lekin muntazam kontent chiqarolmayman” 🥹
 
-      Kechqurunlari bitta qisqa post chiqadi. Goh tayyor prompt boʻladi, goh misol, goh 5 daqiqalik ish. Tez orada jonli efirlar ham boshlanadi, kunini shu yerda aytamiz.
+      Tanish holat-a? Ikki kun zoʻr boshlaysiz, uchinchi kuni ish koʻpayib ketadi, keyin esa…
 
-      Savolingiz boʻlsa, izohga yozavering. AI yordamchimiz javob beradi, bilmaganini esa bizdan soʻraydi.
+      Bu dangasalik emas. Har safar “nima yozaman, qanday boshlayman, qaysi rasmni qoʻyaman” deb noldan boshlasangiz, istalgan odam charchaydi-da.
 
-      Hammasini oʻqishga harakat qilmang. Oʻzingizga keragini olsangiz, shuning oʻzi yetadi.
+      Shuning uchun bu yerda birga qilamiz. Kechqurunlari bittadan kichkina narsa tashlaymiz: goh tayyor prompt, goh gʻoya. Siz esa oʻshani olib, oʻzingizga moslab koʻrasiz, xolos. Tez orada jonli efirlar ham boshlaymiz 🔴 Kunini shu yerda aytamiz.
 
-      Endi navbat sizga: nima ish qilasiz? Izohda yozing 👇
+      Yangi qoʻshilganlar, xush kelibsizlar! Biz Shahlo va Akmalidin, Shvetsiyadanmiz 🤍
+
+      Endi sizlar bilan tanishaylik. Nima ish qilasiz va oxirgi postingiz qachon chiqqan? Yozavering, hech kim urishmaydi 😄👇
 
   "2026-12-28_21:00":
     kind: technique
     asset: kanal-qaychi
     text: |
-      Montajni yomon koʻrasizmi? Unda montajsiz video olib koʻring.
+      Telefoningizda montaj qilinmay yotgan nechta video bor? 👀
 
-      Keling, bittasini birga qilamiz. Bitta fikr, bitta kadr, 30 soniya.
+      Ikkitami, oʻntami… Olasiz-u, “kechqurun montaj qilaman” deysiz. Kechqurun esa charchab qolasiz.
 
-      Avval mijozingiz yoki obunachingiz oxirgi marta nima soʻraganini eslang. Keyin deraza oldiga turing, shunda yorugʻlik yuzingizga tushadi. Birinchi gapda oʻsha savolni ayting, undan keyin javobini. CapCut’da esa faqat boshi bilan oxirini kesasiz. Tayyor.
+      Keling, bugun montaj kerak boʻlmaydigan bitta video olamiz.
 
-      Birinchisi unchalik chiroyli chiqmasligi mumkin, lekin hechqisi yoʻq. Chunki telefonda chala yotgan “zoʻr” videodan koʻra, tayyor oddiy video foydaliroq.
+      Deraza oldiga turing, yuzingizga yorugʻlik tushsin. Mijozingiz oxirgi marta nima deb soʻragan edi? Videoni oʻsha savol bilan boshlang, keyin javobini ayting. 30 soniya, bitta kadr. Boshi bilan oxirini kesasiz, boʻldi, tayyor.
 
-      Olib boʻlsangiz, izohga “oldim” deb yozib qoʻying. Videoni tashlasangiz, undan ham yaxshi 👇
+      Zoʻr chiqmasa ham mayli. Galereyada yotgan “zoʻr” videodan baribir foydasi koʻproq, chunki buni odamlar koʻradi 😄
+
+      Olib boʻlsangiz, “oldim” deb yozib qoʻying, biz ham xursand boʻlamiz 👇
     seed_comment: |
-      Birinchi gap uchun misol: “Tort muzlatgichda necha kun turadi?” Keyin shunga 20 soniya javob bersangiz, video tayyor.
+      Birinchi gapga misol: “Tort muzlatgichda necha kun turadi?” Keyin 20 soniya javob berasiz, boʻldi, video tayyor.
 
   "2026-12-29_21:00":
     kind: challenge
     asset: kanal-tarozi
     text: |
-      Ikkita matn. Ikkalasini ham AI yozgan. Lekin bittasini oxirigacha oʻqiysiz.
+      Ikkita post. Ikkalasini ham AI yozgan. Lekin bittasida toʻxtab qolasiz 👀
 
-      Tasavvur qiling, goʻzallik saloni post qoʻyyapti:
+      Tasavvur qiling, goʻzallik saloni post qoʻymoqchi:
 
       1️⃣ Malakali ustalar, zamonaviy uskunalar va samimiy muhit sizni kutadi. Hoziroq yoziling!
 
       2️⃣ Toʻydan bir kun oldin soch boʻyatmang. Rang bir-ikki yuvgandan keyin oʻtiradi, shoshsangiz, suratda bilinadi.
 
-      AI bitta, lekin natija ikki xil. Chunki birinchisida unga “salon uchun post yoz” deyilgan, xolos. Ikkinchisida esa usta mijozlariga koʻp aytadigan gapini ham yozib bergan.
+      AI oʻsha-oʻsha. Faqat birinchisida unga “salon uchun post yoz” deyishgan, u ham hammaga boʻladigan gapni yozib bergan. Ikkinchisida esa usta mijozlariga har kuni aytadigan gapini qoʻshib bergan.
 
-      Shuning uchun birinchi matnni istalgan salon qoʻysa boʻladi, lekin uni hech kim eslab qolmaydi.
+      Hamma gap shunda ekan. Siz biladigan narsani AI bilmaydi, unga aytib berish kerak.
 
-      Siz qaysi birini oxirigacha oʻqidingiz? 1 yoki 2 deb yozing 👇
+      Siz boʻlsangiz, qaysi salonga yozilardingiz? 1 yoki 2 👇
 
   "2026-12-30_21:00":
     kind: technique
     asset: kanal-chiroqlar
     text: |
-      Nima post qilishni bilmayapsizmi? Aslida mijozlaringiz mavzuni aytib boʻlgan.
+      Direct’ingizni bir ochib koʻring. Keyingi postingiz oʻsha yerda yotibdi 👀
 
-      Direct’ni yoki izohlarni oching va odamlar oxirgi marta nima soʻraganini toping. 3 ta savol yetadi. Keyin ularni mana shu promptga qoʻying va Claude, ChatGPT yoki Gemini’ga yuboring:
+      “Necha kunda boʻladi?”, “Menga ham toʻgʻri kelarmikan?”… Shunaqa savollar bordir, a? Bitta odam soʻragan boʻlsa, boshqalar ham shuni oʻylab, soʻrashga uyalib yuribdi.
+
+      Uchtasini oling-da, mana shu promptga qoʻying. Claude’mi, ChatGPT’mi, farqi yoʻq, bepuli ham yetadi:
 
       ```
       Men [kasbim yoki biznesim] bilan shugʻullanaman. Mijozlarim: [kimlar]. Ular shularni soʻraydi: [3 ta savol]. Har bir savoldan bittadan qisqa video gʻoyasi chiqar. Har biriga birinchi gap va bitta misol yoz. Sodda, ogʻzaki oʻzbek tilida. Men aytmagan faktni qoʻshma.
       ```
 
-      Bepul varianti ham bemalol yetadi. Faqat oxirgi gapini oʻchirmang, chunki AI baʼzan oʻzidan toʻqib yuboradi.
+      Oxirgi gapini oʻchirib yubormang, boʻlmasa AI oʻzidan toʻqib yuborishi mumkin 😅
 
-      Chiqqan gʻoyalardan qaysi biri sizga yoqdi? Izohga yozing, birga koʻramiz 👇
+      Qanaqa gʻoya chiqdi? Tashlang, birga koʻramiz 👇
     seed_comment: |
-      Toʻldirilgani masalan shunday boʻladi: “Men uyda tort pishiraman. Mijozlarim: bolasiga tugʻilgan kun qilayotgan onalar. Ular shularni soʻraydi: necha kun oldin buyurtma beraman, ichiga nima solasiz, yetkazib berasizmi”.
+      Masalan, shunaqa toʻldirsa boʻladi: “Men uyda tort pishiraman. Mijozlarim: bolasiga tugʻilgan kun qilayotgan onalar. Ular shularni soʻraydi: necha kun oldin buyurtma beraman, ichiga nima solasiz, yetkazib berasizmi”.
 
   "2026-12-31_21:00":
     kind: behind_scenes
     asset: kanal-soat
     text: |
-      Yangi yilingiz muborak! ❤️
+      Yangi yilingiz muborak boʻlsin! ❤️
 
-      Bu yil koʻp narsa boshlagandirsiz. Baʼzisi oxiriga yetdi, baʼzisi esa yarim yoʻlda qoldi. Lekin ikkalasi ham bekor ketmadi, chunki siz harakat qildingiz.
+      Bugun prompt ham yoʻq, vazifa ham yoʻq.
 
-      Yangi yilda ishingiz yengilroq boʻlsin. Shunda vaqtingiz oʻzingizga ham, yaqinlaringizga ham yetadi.
+      Bu yil nimadir boshlagandirsiz. Balki oxiriga yetkazdingiz, balki yarim yoʻlda qolib ketdi… Baribir oʻzingizga bir rahmat aytib qoʻying, harakat qildingiz-ku.
 
-      Bugun esa post ham, montaj ham kutib tursin. Dasturxon yonida boʻling, yaqinlaringizni quchoqlab qoʻying.
+      Yangi yilda ishingiz yengilroq boʻlsin, vaqtingiz esa koʻproq yaqinlaringizga qolsin, inshaalloh.
 
-      Shu yil biz bilan birga boʻlganingiz uchun katta rahmat.
+      Endi telefonni qoʻyib, dasturxonga boring 😄
+
+      Shu yil biz bilan birga boʻlganingiz uchun kattakon rahmat 🤍
 
       Shahlo va Akmalidin
 
@@ -131,369 +141,354 @@ posts:
     kind: challenge
     asset: kanal-kutubxona
     text: |
-      Telefoningiz yoningizdami? Unda 5 daqiqalik bitta ish bor.
+      Bayramdan keyin ishga qaytish qiyin-a? 😅
 
-      Yozishmalaringizni oching va odamlar sizdan oxirgi marta nima soʻraganini toping. Mijoz boʻlsin, obunachi boʻlsin, tanish boʻlsin, farqi yoʻq.
+      Shuning uchun bugun oʻzimizni qiynamaymiz, 5 daqiqalik ish qilamiz.
 
-      Keyin kasbingiz bilan birga izohga yozing, ism kerak emas. Masalan:
+      Telefoningizni oling-da, yozishmalaringizga kiring. Odamlar sizdan oxirgi marta nima soʻragan? Mijozmi, obunachimi, qoʻshnimi, farqi yoʻq.
+
+      Oʻsha savolni kasbingiz bilan birga izohga yozing. Masalan:
 
       “Tikuvchiman. Koʻylak necha kunda bitadi, deb soʻrashdi”.
 
-      Nega bu kerak? Chunki bitta odam soʻragan boʻlsa, boshqalar ham shuni oʻylab yuribdi, faqat yozmaydi. Shuning uchun oʻsha savol tayyor post mavzusi. Oʻylab topish ham shart emas.
+      Boʻldi, keyingi postingizning mavzusi tayyor! Oʻylab ham oʻtirmadingiz, odamning oʻzi berdi.
 
-      Xoʻsh, sizdan nima deb soʻrashdi? 👇
+      Xoʻsh, sizdan nima deb soʻrashibdi? 👇
 
   "2027-01-03_21:00":
     kind: technique
     asset: kanal-qogoz-odam
     text: |
-      AI yozgan matn nega robotga oʻxshab qoladi? Toʻgʻrisi, koʻpincha aybi bizda.
+      “Mazali taomlar va shinam muhit sizni kutadi”… Shu gapni necha marta koʻrgansiz? 😄
 
-      Biz “kafem uchun post yozib ber” deymiz. AI esa kafemizni bilmaydi-ku. Shuning uchun istalgan kafega tushadigan gap yozadi: “Mazali taomlar va shinam muhit sizni kutadi”.
+      AI’ga “kafem uchun post yoz” desangiz, u ham xuddi shuni yozadi. Axir u kafengizga kirmagan, somsangizni yemagan, qayerdan bilsin?
 
-      Bunday paytda biz uchta ish qilamiz. Avval hamma yozishi mumkin boʻlgan gapni oʻchiramiz. Keyin bitta haqiqiy narsa qoʻshamiz, masalan, vaqtini yoki mijoz aytgan gapni. Oxirida ovoz chiqarib oʻqiymiz va til toʻxtagan joyini qaytadan yozamiz.
+      Biz bunaqa matnni olsak, avval hamma yozishi mumkin boʻlgan gaplarni oʻchirib tashlaymiz. Keyin faqat oʻzimizda bor bitta narsani qoʻshamiz. Oxirida ovoz chiqarib oʻqiymiz, til qayerda qoqilsa, oʻsha joyini boshqacha aytamiz.
 
-      Shunda mana bunday chiqadi: “Ertalab 8 da ochamiz. Somsa tandirdan 9 da chiqadi, issigʻida keling”.
+      Mana nima chiqadi:
 
-      Endi oxirgi postingizdan bitta gapni izohga tashlang, birga tuzatamiz 👇
+      “Ertalab 8 da ochamiz. Somsa tandirdan 9 da chiqadi, issigʻida keling”.
+
+      Qorningiz ham ochib ketdi, toʻgʻrimi? 😍
+
+      Oxirgi postingizdan bitta gap tashlang, birga jonlantiramiz 👇
 
   "2027-01-04_21:00":
     kind: poll
     asset: kanal-tolqin
-    admin_note: "Efir sanasi eʼlon qilinganmi? Boʻlmasa, tasdiqlamang"
     text: |
-      Video olayotganda qayerda toʻxtab qolasiz? Rostini yozing, uyaladigan joyi yoʻq.
+      Video olayotganda qayerda toʻxtab qolasiz? Uyalmasdan yozavering 😄
 
-      1️⃣ Gʻoya topolmayman
-      2️⃣ Kameraga gapirishga uyalaman
-      3️⃣ Olaman-u, montajga vaqt yetmaydi
-      4️⃣ Videom tayyor, lekin joylashga koʻnglim toʻlmaydi
+      1️⃣ Nima deyishni bilmayman
+      2️⃣ Kameraga qarab uyalib ketaman
+      3️⃣ Olaman-u, montajga vaqt yoʻq
+      4️⃣ Hammasi tayyor, lekin joylashga qoʻlim bormaydi
 
-      Buni bekorga soʻramayapmiz. 6-yanvar, chorshanba kuni soat 21:00 da birinchi jonli efirimiz bor. Bitta videoni noldan boshlab, tayyor boʻlguncha ekranda qilamiz.
+      Toʻrttalasi ham bormi? Unda toʻrttalasini yozing, sizga oʻxshaganlar koʻp.
 
-      Shuning uchun izohga bitta raqam yozing. Qaysi biri koʻp chiqsa, efirda oʻshanga koʻproq vaqt ajratamiz 👇
+      Buni shunchaki soʻramayapmiz. Tez orada jonli efirda bitta videoni noldan boshlab, tayyor boʻlguncha birga qilamiz. Qaysi raqam koʻp chiqsa, oʻsha joyida koʻproq toʻxtaymiz.
+
+      Sizniki qaysi? 👇
 
   "2027-01-05_21:00":
-    kind: poll
+    kind: challenge
     asset: kanal-pazl
-    admin_note: "Efir sanasi eʼlon qilinganmi? Boʻlmasa, tasdiqlamang"
     text: |
-      Ertaga soat 21:00 da birinchi jonli efirimiz! Savolingiz tayyormi?
+      “Ovozim yoqmaydi”, “odamlar nima deydi”… Kamerani yoqishdan oldin shularni aytasizmi? 🥹
 
-      Bitta videoni gʻoyadan boshlab, uzoq montajsiz tayyor qilamiz. Lekin sizning savolingiz ham boʻlsa, efirdan foydangiz koʻproq boʻladi.
+      Bilasizmi, yozuvda oʻz ovozi koʻp odamga gʻalati eshitiladi. Chunki biz uni har kuni ichimizdan ham eshitamiz, yozuvda esa faqat tashqaridan. Boshqalar esa sizni doim shunaqa eshitib kelgan, ularga hech qanaqa gʻalati joyi yoʻq.
 
-      Avval nima ish qilishingizni yozing, keyin qayerda toʻxtab qolganingizni. Shunda aniqroq javob beramiz. Masalan:
+      Shuning uchun birinchi videongizni hech kimga joylamang. Ha, toʻgʻri oʻqidingiz 😄
 
-      “Qandolatchiman. Tortni suratga olaman, lekin videoda nima deyishni bilmayman”.
+      Telefonni qoʻyib, yaqin odamingizga tushuntirayotgandek bir daqiqa gapiring va oʻchirib tashlang. Ertaga yana. Balki uchinchisini oʻzingizning ham oʻchirgingiz kelmay qolar.
 
-      Koʻrdingizmi, ikkita gap yetarkan.
+      Sizni kamera oldida eng koʻp nima ushlab turadi? Yozing 👇
 
-      Savolingizni hozir izohga yozib qoldiring, chunki efirda esdan chiqib ketadi. Bir nechtasini ekranda birga yechamiz 👇
-
-  "2027-01-06_12:00":
-    kind: poll
-    asset: efir-6-yanvar
-    admin_note: "Efir sanasi eʼlon qilinganmi? Boʻlmasa, tasdiqlamang"
+  "2027-01-06_21:00":
+    kind: technique
+    asset: kanal-qogoz-tasma
     text: |
-      Bugun soat 21:00 da koʻrishamiz! Birinchi jonli efirimiz 🔴
+      Yozishga qiynalasizmi? Unda yozmang, gapiring 🎙
 
-      Reja oddiy. Bitta savolni olamiz va undan video gʻoyasi chiqaramiz. Keyin AI bilan 30 soniyalik matn yozamiz, lekin uni shundayligicha qoldirmaymiz, oʻzimiz tuzatamiz. Undan keyin telefonda olamiz va uzoq montajsiz tayyor qilamiz.
+      Doʻstingiz “ishlar qalay?” desa, toʻxtamay gapirasiz. Post yozaman deb oʻtirsangiz esa… oppoq ekran 😄
 
-      Telefoningizni yoningizga olib oʻtiring, shunda birga qilib ketasiz. Endi boshlayotgan boʻlsangiz ham kelavering, hammasini oddiy tilda tushuntiramiz.
+      Gap bor ekan-ku! Faqat klaviaturaga kelganda yoʻqolib qoladi.
 
-      Esdan chiqsa, xavotir olmang. Soat 20:50 da shu yerda eslatamiz.
+      Shuning uchun telefoningizga mijozga tushuntirayotgandek bir daqiqa gapiring. Keyin ovozni matnga aylantirib, AI’ga shu prompt bilan bering:
 
-      Kelasizmi? Izohga + qoʻyib keting 👇
+      ```
+      Mana ogʻzaki aytganlarim: [matn]. Shundan qisqa post yoz. Soʻzlarimni va gapirish ohangimni saqla. Birinchi gapi savol boʻlsin. Men aytmagan narsani qoʻshma.
+      ```
 
-  "2027-01-06_20:50":
-    kind: poll
-    asset: efir-boshlanyapti
-    admin_note: "Efir 21:00 da shu kanalda boshlanadimi?"
-    text: |
-      10 daqiqadan keyin boshlaymiz 🔴
+      Shunda post robotnikiga emas, sizga oʻxshaydi.
 
-      Efir shu kanalning oʻzida boʻladi. Shuning uchun hech qayerga oʻtish kerak emas. Yuqorida “Jonli efir” degan yozuv chiqsa, ustiga bosasiz, xolos.
-
-      Ungacha choyingizni damlab oling, savolingizni ham tayyorlab turing. Kutamiz!
+      Bugun nima haqida gapirdingiz? Chiqqan postning birinchi gapini tashlang 👇
 
   "2027-01-07_21:00":
     kind: technique
     asset: kanal-shongish
     admin_note: "Efirdagi asosiy fikr boshqacha boʻlsa, matnni oʻzgartiring"
     text: |
-      Kechagi efirga ulgurmadingizmi? Hechqisi yoʻq, eng kerakli joyini aytib beramiz.
+      Barmoq bir siljidi-yu, videongiz oʻtib ketdi… 🥲
 
-      Yaxshi video montajdan emas, birinchi gapdan boshlanadi. Chunki birinchi gap aniq boʻlsa, odam ham qoladi, kesib tashlaydigan joy ham kamayadi.
+      Oʻzimiz ham shunaqamiz-ku. Lentani varaqlayotganda nimada toʻxtaysiz? “Assalomu alaykum, bugungi videomizda” degan joyida emas, albatta. Oʻzingizga tegishli gapda toʻxtaysiz.
 
-      Shuning uchun keyingi videongizga hozircha faqat birinchi gapini yozib koʻring. Savol boʻlsin va 10 ta soʻzdan oshmasin. Masalan:
+      Masalan, tort pishiradigan odam “Nega tort ustidagi krem erib ketadi?” degan gapni eshitsa, barmogʻi oʻzi toʻxtaydi. Balki kecha uniki ham erigandir 😄
 
-      “Nega tort ustidagi krem erib ketadi?”
+      Shuning uchun keyingi videongizning avval bitta gapini yozing, qolganini keyin oʻylaysiz. Savol boʻlsin va 10 ta soʻzdan oshmasin.
 
-      Tort pishiradigan odam buni eshitsa, javobini ham kutadi-da.
-
-      Endi oʻzingiznikini izohga yozing. Odam shu gapda toʻxtaydimi, birga koʻramiz 👇
+      Yozdingizmi? Tashlang, toʻxtagan boʻlarmidik, yoʻqmi, rostini aytamiz 👇
 
   "2027-01-08_21:00":
     kind: mission
     asset: kanal-chamadon
     admin_note: "Kursga yozilish ochilganmi?"
     text: |
-      1-fevralda AI Content Studio kursimiz boshlanadi. Unda nima qilasiz?
+      KURSIMIZ HAQIDA AYTADIGAN VAQT KELDI 😍
 
-      Oddiy qilib aytsak, oʻzingizga kontent tayyorlaydigan tizim qurasiz. Maʼruza tinglab oʻtirmaysiz.
+      1-fevralda “AI Content Studio” boshlanadi.
 
-      Avval AI yordamchingizga biznesingizni va mijozingizni tanishtirasiz. Keyin u bilan gʻoya, ssenariy, video, karusel va stories tayyorlaysiz. Undan keyin hammasini bir joyda koʻrib tasdiqlaydigan panel va telefondan boshqaradigan Telegram bot qoʻshasiz.
+      Bu maʼruza eshitib, daftarga yozib ketadigan kurs emas. Oʻz kontent tizimingizni oʻzingiz qurib chiqasiz.
 
-      Darslar onlayn. Endi boshlayotgan boʻlsangiz ham qatnasha olasiz.
+      Avval AI’ga biznesingizni va mijozingizni tanishtirasiz. Keyin u bilan ssenariy, video, karusel, stories qilasiz. Oxirida hammasi bitta joyda turadi va Telegram’ingizga keladi. Siz esa “boʻladi” yoki “buni oʻzgartir” deysiz, xolos.
 
-      Lekin bittasini ochiq aytamiz: mijoz yoki daromad vaʼda qilmaymiz, chunki bu ishingizga va vaqtingizga bogʻliq.
+      Darslar onlayn. Endi boshlayotganlar ham bemalol, noldan boshlaymiz.
 
-      Savolingiz boʻlsa, izohga yozing. Narxini esa jamoamiz aytadi: @Alikhanova_sotuv2
+      Bitta gapni oldindan aytib qoʻyaylik: “falon pul topasiz” deb vaʼda bermaymiz. Bu ishingizga ham, vaqtingizga ham bogʻliq.
+
+      Savolingiz boʻlsa, izohga yozavering. Narxini esa jamoamiz aytadi: @Alikhanova_sotuv2
 
   "2027-01-09_21:00":
     kind: challenge
     asset: kanal-olchov
     text: |
-      Mijozingiz kim? “18–45 yosh, ayollar” desangiz, AI’ga bu kamlik qiladi.
+      “Mijozim kim? Hamma-da!” Shunaqa deydiganlar bormi? 😄
 
-      Chunki bunda haqiqiy odam koʻrinmaydi. Haqiqiy mijozning esa ishi ham, tashvishi ham bor.
+      Hammaga yozilgan postni hamma oʻtkazib yuboradi-da. “Bu menga emas” deydi.
 
-      Shuning uchun bitta mijozingizni eslang va yozib chiqing: u kim, kuni qanday oʻtadi, sizga qanday muammo bilan keladi, olishdan oldin nimadan xavotir oladi va nega aynan sizni tanlagan?
+      Keling, bugun hammani emas, bitta odamni eslaymiz. Sizdan xursand boʻlib ketgan oʻsha mijozni. Kuni qanday oʻtadi? Sizga qanday dard bilan kelgandi? Pul toʻlashdan oldin nimadan qoʻrqqandi? Nega boshqaga emas, aynan sizga keldi?
 
-      5 ta gap yetadi. Keyin shuni har safar AI’ga birinchi boʻlib bering. Shunda u “hamma”ga emas, oʻsha odamga yozadi, matn ham boshqacha chiqadi.
+      Shularni besh-oltita gap qilib yozing-da, har safar AI’ga birinchi boʻlib bering. Shunda u “hurmatli mijozlar”ga emas, oʻsha odamga yozadi. Farqini oʻzingiz sezasiz.
 
-      Keling, birinchisidan boshlaymiz. Mijozingiz kim? Izohda yozing 👇
+      Xoʻsh, mijozingiz kim ekan? Ismini aytmasdan, bir tasvirlab bering 👇
 
   "2027-01-10_21:00":
     kind: commercial_craft
     asset: kanal-samolyot
     text: |
-      Tasavvur qiling, kafengiz bor va sizga ikkita xabar keldi.
+      “Assalomu alaykum, SMM xizmatlarimiz bor, qiziqsangiz yozing”. Javob berasizmi? 👀
 
-      1️⃣ “Assalomu alaykum, SMM xizmatlarimiz bor. Sahifangizni rivojlantirib beramiz. Qiziqsangiz, yozing”.
+      Koʻpchilik oʻqimasdan yopib qoʻyadi. Endi tasavvur qiling, kafengiz bor va sizga shunday yozishdi:
 
-      2️⃣ “Assalomu alaykum. Sahifangizni koʻrdim. Odamlar bolalar uchun joy bormi deb soʻrabdi, lekin javobi yoʻq ekan. Shunga bitta post tayyorladim. Yuboraymi?”
+      “Assalomu alaykum. Sahifangizni koʻrdim. Odamlar bolalar uchun joy bormi deb soʻrabdi, lekin javobi yoʻq ekan. Shunga bitta post tayyorlab qoʻydim. Yuboraymi?”
 
-      Men ikkinchisiga javob berardim, chunki u kafe haqida. Birinchisi esa yozgan odamning oʻzi haqida.
+      Buni ochib koʻrasiz-ku! Chunki gap yozgan odam haqida emas, kafengiz haqida.
 
-      Shuning uchun mijozga yozsangiz, avval kimligingizni, keyin nimani koʻrganingizni ayting. Undan keyin tayyor namunani tilga oling va bitta savol bering. Boʻldi.
+      SMM qiladiganlar, shu hafta bitta biznesga shunaqa yozib koʻring. Avval sahifasini yaxshilab koʻring, nimadir toping, keyin yozing. Javob bermasligi ham mumkin, xafa boʻlmang, tayyorlagan namunangiz oʻzingizda qoladi.
 
-      Toʻgʻrisi, albatta javob beradi deb vaʼda qilolmayman. Lekin namunangiz baribir oʻzingizda qoladi.
-
-      Bu hafta kimga yozib koʻrasiz? Izohda yozing 👇
+      Kimga yozmoqchisiz? Ayting, birga oʻylashamiz 👇
 
   "2027-01-11_21:00":
     kind: commercial_craft
     asset: kanal-kozgu
     text: |
-      Mahsulot suratini AI bilan qilsa boʻladimi? Boʻladi, lekin bitta sharti bor.
+      Mahsulot chiroyli, surati esa… 🥲
 
-      Mahsulotning oʻzi oʻzgarmasin. Chunki rangi yoki shakli boshqacha chiqsa, mijoz qutini ochganda hafsalasi pir boʻladi.
+      Oshxona stoli, orqada choynak, chiroq sariq. Tanish manzarami?
 
-      Shuning uchun telefonda oddiy surat oling va AI’dan faqat fonini almashtirib berishni soʻrang. Mana, tayyor prompt:
+      Darrov fotostudiyaga chopmang. Oʻsha oddiy suratni AI’ga bering, faqat fonini almashtirib bersin:
 
       ```
       Shu suratdagi mahsulotni aynan oʻzidek qoldir: rangi, shakli va yozuvlari oʻzgarmasin. Faqat fonni almashtir: [qanday joy], yumshoq kunduzgi yorugʻlik chapdan tushsin.
       ```
 
-      Keyin chiqqan rasmni haqiqiy mahsulot yoniga qoʻyib solishtiring. Bir xil boʻlsa, bemalol ishlating. Farq qilsa, qaytadan soʻrang.
+      Keyin bitta narsani albatta tekshiring: mahsulotning oʻzi oʻzgarib qolmadimi? Rangi boshqacha chiqsa, mijoz qutini ochib, “men bunaqasini buyurtma qilmagandim-ku” deydi. Shunaqa chiqsa, qaytadan soʻrang.
 
-      Aytgancha, siz nima sotasiz? Izohda yozing 👇
+      Aytgancha, sizlar nima sotasizlar? Suratini tashlang, bir koʻraylik 😍👇
     seed_comment: |
-      Fonga misol: “yogʻoch stol, orqada xira deraza”. Bir vaqtda bitta narsani oʻzgartirsangiz, xatosini topish ham oson boʻladi.
+      Fonga misol: “yogʻoch stol, orqada xira deraza”. Birdaniga hammasini emas, bittadan oʻzgartiring, shunda xatosini topish ham oson.
 
   "2027-01-12_21:00":
-    kind: poll
+    kind: why_content
     asset: kanal-gilam
-    admin_note: "Efir sanasi eʼlon qilinganmi? Boʻlmasa, tasdiqlamang"
     text: |
-      Ertaga soat 21:00 da bir haftalik kontentni bir oʻtirishda tayyorlaymiz.
+      “Endi har kuni post qilaman!” Necha kunga yetdi? 😅
 
-      Lekin oʻylab topilgan misol bilan qilgimiz kelmayapti. Sizning mavzularingiz bilan qilsak, foydasi koʻproq boʻladi.
+      Oʻzingizni ayblamang, har kuni post qilish hammaga ham oson emas. Shuning uchun har kunini qoʻyib, haftasiga uchtasini qilib koʻring.
 
-      Shuning uchun izohga ikki-uch gap yozing: nima ish qilasiz, mijozingiz kim va shu hafta nima sotasiz? Masalan:
+      Birinchisida mijoz bergan savolga javob berasiz. Ikkinchisida ishingizning ichini koʻrsatasiz: qanday tayyorlaysiz, qayerida qiynalasiz. Uchinchisida esa nima sotishingizni ochiq aytasiz, uyalmasdan.
 
-      “Ingliz tili oʻqituvchisiman, kattalarga dars beraman. Yangi guruh ochyapman”.
+      Uchta post, uchta mavzu. Eslab qolish ham oson.
 
-      Bir nechtasini tanlaymiz va ekranda tayyor rejaga aylantiramiz. Ismingiz aytilishini xohlamasangiz, shuni ham yozib qoʻying, aytmaymiz 👇
+      Tez orada jonli efirda bitta haftani ekranda birga tuzamiz, sizlarning mavzularingiz bilan. Shuning uchun nima ish qilishingizni va hozir nima sotayotganingizni yozib qoldiring 👇
 
-  "2027-01-13_12:00":
-    kind: poll
-    asset: efir-13-yanvar
-    admin_note: "Efir sanasi eʼlon qilinganmi? Boʻlmasa, tasdiqlamang"
+  "2027-01-13_21:00":
+    kind: technique
+    asset: kanal-qafas
     text: |
-      Bugun soat 21:00 da yana efirdamiz 🔴
+      AI postingizda yolgʻon gapirsa, kim uyaladi? Siz 😅
 
-      Bu safar bir haftalik kontentni bir oʻtirishda qilamiz. Bitta mavzuni olamiz va undan 3 ta post chiqaramiz. Keyin matnlarini AI bilan yozib, oʻzimiz tuzatamiz. Oxirida esa qaysi kuni nima chiqishini belgilab qoʻyamiz.
+      U hamma narsani ishonch bilan yozadi-da. Masalan, “koʻp yillik tajribamiz bor” deb qoʻshib yuboradi, siz esa ishni yozda boshlagansiz. Mijoz esa buni AI yozgan deb oʻylamaydi, siz aytdingiz deb oʻylaydi.
 
-      Nega atigi 3 ta? Chunki har kuni post qilib, ikki haftadan keyin toʻxtab qolgandan koʻra, haftasiga 3 ta yaxshiroq.
+      Shuning uchun postni joylashdan oldin uchta narsaga koʻz tashlang: raqamlar, ismlar va vaʼdalar. Birortasini oʻzingiz aytmagan boʻlsangiz, oʻchirib tashlang.
 
-      Kelasizmi? Izohga + qoʻyib keting 👇
+      Promptingiz oxiriga esa shuni qoʻshib qoʻying:
 
-  "2027-01-13_20:50":
-    kind: poll
-    asset: efir-boshlanyapti
-    admin_note: "Efir 21:00 da shu kanalda boshlanadimi?"
-    text: |
-      10 daqiqadan keyin boshlaymiz 🔴
+      ```
+      Men bermagan raqam, ism va vaʼdani yozma. Bilmasang, avval menga savol ber.
+      ```
 
-      Bugun bir haftalik kontentni birga tayyorlaymiz. Shuning uchun telefoningizda eslatmalarni ochib oʻtiring, gʻoyalaringizni yozib borasiz.
-
-      Efir yana shu kanalning oʻzida. Kutamiz!
+      Aytgancha, AI sizga eng kulgili nimani toʻqib bergan? Yozing, birga kulamiz 😄👇
 
   "2027-01-14_21:00":
     kind: why_content
     asset: kanal-kitob
     text: |
-      Kontent nega doim keyinga qolib ketadi? Chunki uning oʻz vaqti yoʻq.
+      “Vaqt topsam, qilaman”… Topdingizmi? 😄
 
-      Mijoz bilan uchrashsangiz, soatini belgilaysiz. Kontentga esa “vaqt topsam” deysiz. Vaqt esa oʻzidan oʻzi topilmaydi-da.
+      Toʻy boʻlsa, topamiz. Mijoz chaqirsa, topamiz. Kontentga kelganda esa vaqt doim qayergadir ketib qoladi.
 
-      Shuning uchun haftada bitta soat tanlang va kalendarga yozib qoʻying. Oʻsha soatda avval 3 ta savol tanlaysiz, keyin matnini AI bilan yozib, oʻzingiz tuzatasiz. Qolgan vaqtda ketma-ket suratga olasiz.
+      Chunki unga joy ajratmaganmiz-da. Mijoz bilan uchrashuvni kalendarga yozasiz, kontentni esa yoʻq.
 
-      Hammasiga ulgurmasangiz ham mayli. Bittasi tayyor boʻlsa ham, hech narsadan yaxshi.
+      Shuning uchun haftada bitta soatni hoziroq band qilib qoʻying. Avval AI bilan uchta matn yozasiz, keyin ketma-ket suratga olib tashlaysiz. Uchtasi chiqmasa, bittasi chiqar. Shu ham yaxshi.
 
-      Sizga qaysi kun qulay? Soati bilan izohga yozib qoʻying, shunda esdan chiqmaydi 👇
+      Qaysi kun, soat nechada? Shu yerga yozib qoʻying, guvoh boʻlamiz 😄👇
 
   "2027-01-15_21:00":
     kind: technique
     asset: kanal-choy
     text: |
-      Reelsga alohida, karuselga alohida, storiesga alohida gʻoya qidiryapsizmi?
+      Reelsga alohida gʻoya, karuselga alohida, storiesga alohida… Charchamadingizmi? 🥲
 
-      Shuning uchun ham charchaysiz-da. Aslida bitta gʻoya uchalasiga yetadi, xuddi bitta choynakdan uchta piyolaga choy quygandek.
+      Bitta choynakdan uchta piyolaga choy quyamiz-ku. Gʻoya ham shunaqa, bittasi uchalasiga yetadi.
 
-      Biz tayyor matnni olamiz va AI’ga shunday deymiz:
+      Eski postlaringizdan bittasini oling-da, AI’ga shu prompt bilan bering:
 
       ```
       Mana mening matnim: [matn]. Undan uchta narsa tayyorla: 30 soniyalik reels ssenariysi, 5 slaydli karusel matni va 3 ta stories. Fikr bitta boʻlsin, lekin gaplar takrorlanmasin. Uslubimni saqla.
       ```
 
-      Yangi matningiz boʻlmasa, eski postingizni qoʻyib koʻring, boʻlaveradi. Lekin chiqqanini albatta oʻqib chiqing, chunki AI baʼzan oʻzidan fakt qoʻshib yuboradi.
+      Faqat chiqqanini oʻqimasdan joylab yubormang, baʼzan oʻzidan ham gap qoʻshib yuboradi.
 
-      Sizga qaysi biri osonroq: reelsmi, karuselmi yoki stories? Izohda yozing 👇
+      Sizga qaysi biri osonroq: reelsmi, karuselmi yoki storiesmi? 👇
 
   "2027-01-16_21:00":
     kind: recognition
     asset: kanal-ramkalar
-    admin_note: "Efir sanasi eʼlon qilinganmi? Boʻlmasa, tasdiqlamang"
     text: |
-      Shu oyda nima tayyorladingiz? Keling, bir-birimizga koʻrsatamiz.
+      QANI, KIM NIMA QILDI? 👀
 
-      Post boʻlsin, video boʻlsin, hatto chala qoralama boʻlsin, farqi yoʻq. Axir bu tanlov emas, shuning uchun “hali zoʻr emas” deb oʻtirmang.
+      Shu oyda qilgan ishingizni izohga tashlang. Post boʻlsin, video boʻlsin, chala qoralama boʻlsin, hammasini qabul qilamiz 😄
 
-      Ishingizni izohga tashlang va yoniga bitta gap yozing: qayerida qiynaldingiz? Shunda boshqalar ham oʻrganadi. Eng qiziq savollarni esa 20-yanvardagi efirda ochamiz.
+      “Hali zoʻr emas-ku” deyapsizmi? Zoʻrini hamma koʻrsatadi. Bizga esa qanday boshlaganingiz qiziq.
 
-      Hali hech narsa qilmagan boʻlsangiz, xafa boʻlmang. Hoziroq bitta savolga 30 soniya javob yozib oling. Mana, sizda ham ish bor 👇
+      Yoniga qayerida qiynalganingizni ham yozib qoʻying, boshqalarga ham foydasi tegadi.
+
+      Hali hech narsa qilmadingizmi? Unda hozir bitta savolga 30 soniya javob yozib oling va shuni tashlang. Mana, sizda ham ish bor 😍👇
 
   "2027-01-17_21:00":
     kind: mission
     asset: kanal-katta-kursi
     text: |
-      Kursimiz hammaga ham toʻgʻri kelmaydi. Shuning uchun oldindan ochiq aytamiz.
+      Bu kursimizni olmang 🙅‍♀️
 
-      “Bir oyda aniq pul topaman” deb kelsangiz, toʻgʻri kelmaydi. Chunki bunday vaʼda berolmaymiz.
+      Hazil emas. Agar “bir oyda aniq pul topaman” deb kelayotgan boʻlsangiz, olmang. Bunaqa vaʼda berolmaymiz.
 
-      “Tugmani bossam, hammasini oʻzi qilsin” desangiz ham toʻgʻri kelmaydi. AI qoralama yozib beradi, lekin qarorni baribir siz qilasiz.
+      “Tugmani bosaman, qolganini oʻzi qiladi” desangiz ham olmang. AI yozib beradi, lekin “boʻladi” deydigan odam baribir siz.
 
-      Oʻrganishga umuman vaqtingiz boʻlmasa ham, oʻzingizni qiynamang. Unda tizimni jamoamiz oʻrnatib bergani yaxshiroq.
+      Oʻrganishga umuman vaqtingiz yoʻqmi? Unda ham oʻzingizni qiynamang, tizimni jamoamiz oʻrnatib bergani maʼqul.
 
-      Lekin “bir marta qurib olaman, keyin har hafta ishlataman” desangiz, bu kurs siz uchun.
+      Lekin “har hafta noldan boshlashdan charchadim, bir marta toʻgʻri qurib olay” deyotgan boʻlsangiz… sizni kutyapmiz 🤍
 
-      Oʻzingizni qaysi biriga yaqin koʻrdingiz? Bemalol yozing, hech kim shoshiltirmaydi 👇
+      Oʻzingizni qaysi birida koʻrdingiz? Bemalol yozing, xafa boʻlmaymiz 😄👇
 
   "2027-01-18_21:00":
     kind: mission
     asset: kanal-koprik
     text: |
-      Kontent tizimiga ikki xil yoʻl bilan borsa boʻladi.
+      Oʻzingiz oʻrganasizmi yoki tayyorini olasizmi?
 
-      Birinchisi, oʻzingiz oʻrganasiz. 1-fevralda boshlanadigan AI Content Studio kursida tizimni oʻz qoʻlingiz bilan qurasiz, keyin uni xohlagancha oʻzgartirasiz.
+      Uy taʼmirlashga oʻxshaydi bu. Kimdir hammasini oʻzi qiladi, chunki unga qiziq. Kimdir ustani chaqiradi, chunki vaqti yoʻq. Ikkalasi ham toʻgʻri.
 
-      Ikkinchisi, biz tayyorlab beramiz. Jamoamiz tizimni ishingizga moslab oʻrnatadi va qanday ishlatishni koʻrsatib beradi.
+      Kontent tizimi ham shunaqa. Oʻrganaman desangiz, 1-fevralda “AI Content Studio” kursimiz boshlanadi. Tizimni oʻz qoʻlingiz bilan qurasiz, keyin xohlaganingizcha oʻzgartirasiz.
 
-      Vaqtingiz bor va qanday ishlashini oʻzingiz tushunmoqchi boʻlsangiz, birinchisi yaxshi. Lekin vaqtingiz yoʻq, tizim esa kerak boʻlsa, ikkinchisini tanlang.
+      Vaqtim yoʻq, tayyori kerak desangiz, jamoamiz ishingizga moslab oʻrnatadi va ishlatishni koʻrsatib beradi.
 
-      Boʻlib toʻlasa ham boʻladi. Narxini jamoamiz aytadi: @Alikhanova_sotuv2
+      Boʻlib toʻlasa ham boʻladi. Narxini shu yerdan soʻrang: @Alikhanova_sotuv2
 
-      Sizga qaysi biri yaqinroq? Izohda 1 yoki 2 deb yozing 👇
+      Siz qaysi tomondasiz?
+      1️⃣ Oʻzim qilaman
+      2️⃣ Tayyori kerak 👇
 
   "2027-01-19_21:00":
-    kind: poll
+    kind: challenge
     asset: kanal-iplar
-    admin_note: "Efir sanasi eʼlon qilinganmi? Boʻlmasa, tasdiqlamang"
     text: |
-      Ertaga yana jonli efir. Savolingiz qolgan boʻlsa, hozir yozib qoldiring.
+      Claude, ChatGPT, Gemini, yana bittasi chiqibdi… Boshingiz aylanib ketmayaptimi? 😵‍💫
 
-      Bu safar avval namuna post tayyorlaymiz, keyin mijozga birinchi xabarni yozamiz. Ikkalasini ham noldan, ekranda.
+      Har kuni yangi dastur. Hammasini ochib koʻrasiz, lekin bittasini ham oxirigacha oʻrganishga ulgurmaysiz.
 
-      Oxirida esa savollaringizga javob beramiz. Kontent haqida boʻladimi, AI yoki kurs haqida boʻladimi, soʻrayvering.
+      Toʻgʻrisi, boshlash uchun bittasi yetadi. Qaysi biri qoʻlingizga oʻtirgan boʻlsa, oʻshani oling va bir oy faqat shu bilan ishlang. Kim ekaningizni, kimga yozishingizni, qanday gapirishingizni ayting, sizni tanib olsin.
 
-      “Savolim juda oddiy-ku” deb oʻtirmang. Chunki boshqalar ham shuni oʻylab yurgan boʻladi, faqat soʻrashga tortinadi.
+      Keyin yangisi chiqsa ham, shoshib qolmaysiz. Qiziq boʻlsa, kirib koʻrasiz, boʻlmasa, yoʻq.
 
-      Soat 21:00 da, shu kanalda. Nimani soʻraysiz? 👇
+      Hozir telefoningizda nechta AI dastur bor? Shundan nechtasini chindan ishlatasiz? 👇
 
-  "2027-01-20_12:00":
-    kind: poll
-    asset: efir-20-yanvar
-    admin_note: "Efir sanasi eʼlon qilinganmi? Boʻlmasa, tasdiqlamang"
+  "2027-01-20_21:00":
+    kind: commercial_craft
+    asset: kanal-dokon
     text: |
-      Bugun soat 21:00 da efirdamiz 🔴
+      Kechasi “bu hali bormi?” deb yozishdi, siz esa ertalab koʻrdingiz… 🥲
 
-      Avval bitta biznesni tanlaymiz va sahifasiga kirib koʻramiz. Keyin unga namuna post tayyorlaymiz, undan keyin esa egasiga yuboradigan qisqa xabarni yozamiz. Oxirida savollaringizga javob beramiz, kurs haqida ham.
+      Javob berasiz, u esa boshqa joydan olib boʻlgan. Alam qiladi-da.
 
-      SMM qilmasangiz ham keling. Chunki oʻz mijozingizga xabar yozsangiz ham, tartibi shu.
+      Hamma vaqt telefon oldida oʻtirolmaysiz, lekin bitta narsa qilsa boʻladi. Eng koʻp beriladigan beshta savolni yozib chiqing va javobini bir marta yaxshilab tayyorlab qoʻying. Keyin savol kelsa, oʻylab oʻtirmaysiz, darrov yuborasiz.
 
-      Kelasizmi? Izohga + qoʻyib keting 👇
+      Javobni AI bilan shunday yozsangiz boʻladi:
 
-  "2027-01-20_20:50":
-    kind: poll
-    asset: efir-boshlanyapti
-    admin_note: "Efir 21:00 da shu kanalda boshlanadimi?"
-    text: |
-      10 daqiqadan keyin boshlaymiz 🔴
+      ```
+      Mijozim soʻradi: [savol]. Javobi: [haqiqiy javob]. Shuni iliq qilib, 2-3 gapda yoz. Oxirida unga bitta savol ber.
+      ```
 
-      Bugun mijozga birinchi xabarni yozamiz. Shuning uchun oʻzingiz ham bitta mijozni oʻylab turing, birga yozib ketasiz.
-
-      Efir shu kanalning oʻzida. Kutamiz!
+      Sizdan eng koʻp nimani soʻrashadi? Yozing, bittasining javobini birga tayyorlaymiz 👇
 
   "2027-01-21_21:00":
     kind: mission
     asset: kanal-darvoza
     admin_note: "Javoblar toʻgʻrimi? Ayniqsa til va obuna haqida"
     text: |
-      Kurs haqida savollaringiz bormi? Keling, qisqa-qisqa javob beramiz.
+      Kursni oʻylab yurgan boʻlsangiz, balki shu savollar sizda ham bordir 😊
 
-      “Endi boshlayapman, erta emasmi?” Yoʻq, chunki noldan boshlaymiz.
+      “Endi boshlayapman, qiynalib qolmaymanmi?” Yoʻq, noldan boshlaymiz.
 
-      “Kompyuter shartmi?” Boshlashga telefon ham yetadi, lekin tizim qurayotganda noutbuk qulayroq.
+      “Kompyuterim yoʻq-ku?” Boshlanishiga telefon ham yetadi. Lekin tizim qurayotganda noutbuk boʻlsa, ancha qulay.
 
       “Darslar oʻzbekchami?” Ha, oʻzbekcha.
 
-      “AI dasturlar pullikmi?” Avval bepulidan boshlaysiz. Keyin, tizim qurayotganda, bitta obuna kerak boʻlishi mumkin.
+      “AI’ga ham pul toʻlaymanmi?” Avval bepulidan boshlaysiz. Keyinroq, tizim qurayotganda, bitta obuna kerak boʻlishi mumkin.
 
-      “Mijoz ham topib berasizlarmi?” Yoʻq, buni vaʼda qilmaymiz.
+      “Mijoz ham topib berasizlarmi?” Yoʻq, bunaqa vaʼda bermaymiz.
 
-      “Narxi qancha?” Buni jamoamiz aytadi: @Alikhanova_sotuv2. Boʻlib toʻlasa ham boʻladi.
+      “Narxi-chi?” Buni jamoamiz aytadi: @Alikhanova_sotuv2. Boʻlib toʻlasa ham boʻladi.
 
-      Yana qaysi savolingiz qoldi? Izohda yozing 👇
+      Yana nima qiziq? Soʻrayvering 👇
 
   "2027-01-22_21:00":
     kind: mission
     asset: kanal-sakrash
     admin_note: "Shahloning oʻz gaplari. Toʻgʻri yozilganmi?"
     text: |
-      Toʻgʻrisini aytsam, men odamlarga AI emas, ishonch oʻrgataman.
+      Men aslida AI oʻrgatmayman. Gʻalati eshitiladi-a? 😄
 
-      16–17 yoshimda ingliz tilidan dars bera boshlaganman. Oʻshanda ham bir narsani koʻrardim: odam qoidani biladi, lekin gapirishga kelganda qoʻrqadi.
+      16–17 yoshimda ingliz tilidan dars bera boshlaganman. Oʻshanda bir narsani koʻp koʻrardim: oʻquvchi qoidani yoddan biladi, lekin gapirishga kelganda jim boʻlib qoladi.
 
-      Hozir kontentda ham xuddi shunday. Koʻpchilikka yana bitta dastur kerak emas. Unga “men ham qila olarkanman” degan birinchi dalil kerak.
+      Hozir ham xuddi shunday. Odam promptni ham biladi, dasturni ham biladi, lekin postni joylashga qoʻli bormaydi.
 
-      AI mana shu yerda yordam beradi. U oʻrningizga gapirmaydi, lekin boshlashni osonlashtiradi. Qolganini esa oʻzingiz qilasiz.
+      Unga yana bitta dastur kerak emas. Bir marta “voy, men ham qila olarkanman-ku” deyishi kerak. Keyin oʻzi yurib ketadi.
 
-      Shuning uchun mukammalini kutmang, tayyorini qiling.
+      Shuning uchun men aslida ishonch oʻrgataman. AI esa birinchi qadamni yengillashtiradi, xolos.
 
-      Sizni birinchi qadamdan nima ushlab turibdi? Izohda yozing 👇
+      Sizni oʻsha birinchi qadamdan nima ushlab turibdi? Yozing 🤍
 
       Shahlo
 
@@ -501,64 +496,68 @@ posts:
     kind: mission
     asset: kanal-zina
     text: |
-      Kursga qoʻshilsammi, yoʻqmi, deb oʻylayapsizmi? Unda oʻzingizga 3 ta savol bering.
+      Kursga qoʻshilsammi, yoʻqmi… Ikki xayol boʻlib yuribsizmi? 😊
 
-      Birinchisi, keyingi oylarda kontentni baribir qilasizmi? Yoʻq boʻlsa, hozir hech narsa olmang. Kanalda qoling, shuning oʻzi yetadi.
+      Unda uchta savolga javob berib koʻring. Bizga emas, oʻzingizga.
 
-      Ikkinchisi, oʻrganishga haftada bir necha soat topa olasizmi?
+      Keyingi oylarda kontentni baribir qilasizmi? Yoʻq boʻlsa, hozir hech narsa olmang. Kanalda qoling, shu ham yetadi.
 
-      Uchinchisi, tizim qanday ishlashini oʻzingiz tushunishni xohlaysizmi?
+      Haftasiga bir necha soat topa olasizmi?
 
-      Uchalasiga ham “ha” desangiz, kurs sizga mos. Lekin ikkinchi yoki uchinchisiga “yoʻq” desangiz, tizimni jamoamiz oʻrnatib bergani yaxshiroq.
+      Tizim qanday ishlashini oʻzingiz tushunib olmoqchimisiz?
 
-      Kurs 1-fevralda boshlanadi. Ungacha gaplashib olish uchun yozing: @Alikhanova_sotuv2
+      Uchalasiga ham “ha” dedingizmi, unda kursda koʻrishamiz 😍 Oxirgi ikkitasidan biriga “yoʻq” desangiz, tizimni jamoamiz oʻrnatib bergani maʼqul.
 
-      Sizda nechta “ha” chiqdi? 👇
+      Kurs 1-fevralda boshlanadi. Gaplashib olmoqchi boʻlsangiz, shu yerga yozing: @Alikhanova_sotuv2
+
+      Nechta “ha” chiqdi? 👇
 
   "2027-01-26_21:00":
     kind: technique
     asset: kanal-jonglyor
     text: |
-      Har dushanba “nima qoʻysam ekan” deb oʻtirasizmi? Unda buni saqlab qoʻying.
+      Dushanba keladi-yu, “bu hafta nima qoʻyaman?” deysiz… Tanishmi? 😅
+
+      Shuni saqlab qoʻying, har hafta asqotadi:
 
       ```
       Men [kasbim]. Mijozim: [kim]. Bu haftadagi asosiy fikrim: [1 ta fikr]. Haftasiga 3 ta post qilaman: foydali maslahat, mijoz savoliga javob, mahsulotim yoki xizmatim. Har biriga birinchi gap, 4 gapli matn va qanday suratga olishni yoz. Telefonda, bir oʻzim qila oladigan boʻlsin.
       ```
 
-      Bir marta toʻldirasiz, keyin har hafta faqat bitta fikrni almashtirasiz. Shunda rejani noldan tuzib oʻtirmaysiz.
+      Bir marta toʻldirasiz, keyin har hafta faqat bitta fikrni almashtirasiz, xolos.
 
-      Lekin chiqqan matnni oʻqib, oʻzingizga oʻxshatib tuzating. Kunlarini ham oʻzingizga moslang. Muhimi, uchtasi ham chiqsin.
+      Chiqqan matnni esa oʻqib, oʻzingiz gapiradigandek qilib tuzating. AI’ning gapi emas, sizniki boʻlsin.
 
-      Bu hafta nima haqida gapirasiz? Izohda yozing 👇
+      Bu hafta nima haqida gapirasiz? 👇
 
   "2027-01-28_21:00":
     kind: mission
     asset: kanal-seyf
     admin_note: "Yozilish hali ochiqmi? Tayyorgarlik roʻyxati toʻgʻrimi?"
     text: |
-      Dushanba kuni kursimiz boshlanadi. Shungacha uchta kichik ish qilib qoʻying.
+      Dushanba kuni kursimiz boshlanadi, hayajondamiz 🥹
 
-      Avval mijozlaringiz bergan 10 ta savolni bitta joyga yozib chiqing. Keyin oʻzingiz yozgan 2–3 ta matnni toping, sizga oʻxshagani boʻlsin. Oxirida Claude’da bepul akkaunt oching.
+      Ungacha uchta kichkina ish bor. Kursga qoʻshilmagan boʻlsangiz ham qilib qoʻying, baribir kerak boʻladi.
 
-      Nega bular kerak? Chunki AI sizni tanimasa, sizga oʻxshatib yozolmaydi.
+      Birinchisi, mijozlaringiz bergan 10 ta savolni bitta joyga yozib chiqing. Ikkinchisi, oʻzingiz yozgan 2–3 ta matnni toping, sizga oʻxshagani boʻlsin. Uchinchisi, Claude’da bepul akkaunt ochib qoʻying.
 
-      Kursga qoʻshilmagan boʻlsangiz ham, shu uchtasini qilib koʻring. Baribir asqotadi.
+      Nega aynan shular? Chunki AI sizni tanimasa, sizdek gapirolmaydi. Avval tanishtiramiz, keyin ishlatamiz.
 
-      Hali oʻylayotgan boʻlsangiz, savolingizni jamoamizga yozing: @Alikhanova_sotuv2
+      Hali ikkilanayotgan boʻlsangiz, jamoamizga yozing: @Alikhanova_sotuv2. Bemalol soʻrayvering 🤍
 
   "2027-01-31_21:00":
     kind: behind_scenes
     asset: kanal-ovoz
     text: |
-      Ertaga kursimizning birinchi kuni! Lekin kanal ham toʻxtab qolmaydi.
+      ERTAGA BOSHLAYMIZ 😍
 
-      Kursga qoʻshilganlar, ertaga koʻrishamiz.
+      Kursga qoʻshilganlar, ertaga koʻrishamiz!
 
-      Qoʻshilmaganlar, siz ham biz bilan qoling. Foydali postlar ham, savol-javob ham davom etadi.
+      Qoʻshilmaganlar, siz ham hech qayerga ketmang. Kanalda postlar ham, savol-javob ham davom etaveradi.
 
-      Bir oy davomida savol berdingiz, ishingizni koʻrsatdingiz, baʼzan “menda ham shunaqa” deb yozdingiz. Shular uchun katta rahmat, chunki keyingi mavzularni ham aynan sizdan olamiz.
+      Shu bir oyda savol berdingiz, ishingizni koʻrsatdingiz, “menda ham shunaqa” deb yozdingiz… Kattakon rahmat sizlarga 🥹 Keyingi mavzularni ham aynan izohlaringizdan olamiz.
 
-      Endi fevralni oʻylaylik. Nima haqida yozsak, sizga foydasi tegadi? Izohda ayting 👇
+      Xoʻsh, fevralda nima haqida gaplashaylik? 👇
 
   # --- end of campaign ---
   # --- week of 24 August: model comparisons, one post a day at 21:00 --------

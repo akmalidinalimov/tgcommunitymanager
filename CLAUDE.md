@@ -163,6 +163,8 @@ removed. Anyone else who opens the bot gets a greeting with the channel and the 
   founders are told) instead of a backup. Outside them the old rules stand.
 - **A plan entry is applied when its digest changes**, never because the stored text differs. The old
   comparison undid a founder's hand edit within fifteen minutes and would have revived a removed post.
+- **A pending post taken out of the file leaves the schedule** (`apply_plan`); an approved one stays.
+- **No live date is given anywhere** until the founders set one; `test_campaign.py` and `test_guard.py` hold it.
 - **Approved is immutable.** "↩️" makes a fresh pending copy (`Content.reopened`), so there is still no
   transition out of an approved or terminal state. A post rewritten in the plan after approval is offered
   once in the chat ("📝 Yangi matnni olish") and keeps its approved text until someone takes the new one.

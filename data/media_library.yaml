@@ -1103,32 +1103,19 @@ assets:
   refs: 2
   expires: false
   provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
-- id: efir-6-yanvar
+- id: kanal-qogoz-tasma
   url: ''
-  local: data/assets/efir-6-yanvar.jpg
+  local: data/assets/kanal-qogoz-tasma.jpg
   kind: photo
-  model: ""
+  model: nano_banana_3
   aspect: '3:4'
   shows:
-  - live announcement poster, date and topic set in type
+  - speaking into a phone that pours out a paper ribbon
   good_for:
   - channel_plan
-  refs: 0
+  refs: 2
   expires: false
-  provenance: poster set in HTML over a Nano Banana 3 theatre picture, 2026-12-26
-- id: efir-boshlanyapti
-  url: ''
-  local: data/assets/efir-boshlanyapti.jpg
-  kind: photo
-  model: ""
-  aspect: '3:4'
-  shows:
-  - live announcement poster, date and topic set in type
-  good_for:
-  - channel_plan
-  refs: 0
-  expires: false
-  provenance: poster set in HTML over a Nano Banana 3 theatre picture, 2026-12-26
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
 - id: kanal-shongish
   url: ''
   local: data/assets/kanal-shongish.jpg
@@ -1207,19 +1194,19 @@ assets:
   refs: 2
   expires: false
   provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
-- id: efir-13-yanvar
+- id: kanal-qafas
   url: ''
-  local: data/assets/efir-13-yanvar.jpg
+  local: data/assets/kanal-qafas.jpg
   kind: photo
-  model: ""
+  model: nano_banana_3
   aspect: '3:4'
   shows:
-  - live announcement poster, date and topic set in type
+  - a phone with wings flying out of a cage
   good_for:
   - channel_plan
-  refs: 0
+  refs: 2
   expires: false
-  provenance: poster set in HTML over a Nano Banana 3 theatre picture, 2026-12-26
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
 - id: kanal-kitob
   url: ''
   local: data/assets/kanal-kitob.jpg
@@ -1298,19 +1285,19 @@ assets:
   refs: 2
   expires: false
   provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
-- id: efir-20-yanvar
+- id: kanal-dokon
   url: ''
-  local: data/assets/efir-20-yanvar.jpg
+  local: data/assets/kanal-dokon.jpg
   kind: photo
-  model: ""
+  model: nano_banana_3
   aspect: '3:4'
   shows:
-  - live announcement poster, date and topic set in type
+  - a potter's shop with parcels flying out of the door
   good_for:
   - channel_plan
-  refs: 0
+  refs: 2
   expires: false
-  provenance: poster set in HTML over a Nano Banana 3 theatre picture, 2026-12-26
+  provenance: Higgsfield nano_banana_3, 3:4 2K, founder characters as references, 2026-12-24/25; approved by the founders for the diagnosis bot
 - id: kanal-darvoza
   url: ''
   local: data/assets/kanal-darvoza.jpg

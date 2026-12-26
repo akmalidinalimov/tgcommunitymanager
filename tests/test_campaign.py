@@ -30,7 +30,7 @@ def test_the_whole_plan_loads():
     from app.spine.planned import DEFAULT_PATH
 
     written = yaml.safe_load(DEFAULT_PATH.read_text(encoding="utf-8"))["posts"]
-    assert set(load()) == set(written) and len(PLAN) == 34
+    assert set(load()) == set(written) and len(PLAN) == 31
 
 
 @pytest.mark.parametrize("key", sorted(PLAN))
@@ -45,9 +45,11 @@ def test_every_post_is_safe_to_publish(key):
     assert len(post.admin_note) <= 80
 
 
-def test_every_live_is_announced_on_a_wednesday():
-    lives = [slot_from_key(k).at for k, p in PLAN.items() if p.asset.startswith("efir-")]
-    assert len(lives) == 6 and {d.weekday() for d in lives} == {2}
+def test_no_post_gives_a_live_date_before_the_founders_do():
+    for key, post in PLAN.items():
+        assert not re.search(r"yanvar|chorshanba|\d\d:\d\d", post.text + post.seed_comment, re.I), key
+        assert not post.asset.startswith("efir-"), "the posters carry the dates in type"
+    assert all(slot_from_key(k).at.hour == 21 for k in PLAN)
 
 
 def test_approved_posts_go_out_once_each_at_their_own_time(tmp_path, monkeypatch):
@@ -72,7 +74,7 @@ def test_approved_posts_go_out_once_each_at_their_own_time(tmp_path, monkeypatch
             if s["chat_id"] == CHANNEL:
                 published.setdefault(s["text"], []).append(clock["now"])
 
-    assert len(published) == 34 and all(len(v) == 1 for v in published.values())
+    assert len(published) == 31 and all(len(v) == 1 for v in published.values())
     for key, post in PLAN.items():
         text = to_html(post.text) if "```" in post.text else post.text
         assert timedelta(0) <= published[text][0] - slot_from_key(key).at < timedelta(minutes=5)
